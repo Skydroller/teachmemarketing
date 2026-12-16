@@ -1,0 +1,14 @@
+{
+  "name": "teachmemarketing",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Teach Me Marketing — static HTML site on Cloudflare Workers",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "preview": "wrangler dev"
+  },
+  "devDependencies": {
+    "wrangler": "^4.50.0"
+  }
+}

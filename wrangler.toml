@@ -1,0 +1,12 @@
+name = "teachmemarketing"
+main = "src/index.js"
+compatibility_date = "2025-12-01"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+not_found_handling = "404-page"
+
+# Optional: set via `wrangler secret put CONTACT_WEBHOOK_URL`
+# [vars]
+# CONTACT_WEBHOOK_URL = ""
