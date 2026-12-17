@@ -10,11 +10,35 @@ Next.js (App Router) website for **Teach Me Marketing**, deployed on **Cloudflar
 | `/about-us/` | About Us |
 | `/courses/` | Courses & Pricing |
 | `/contact-us/` | Contact Us |
+| `/login/` | Student login |
+| `/signup/` | Student signup |
+| `/dashboard/` | Student dashboard (auth required) |
 | `/terms-and-conditions/` | Terms & Conditions |
 | `/privacy-policy/` | Privacy Policy |
 | `/refund-cancellation-policy/` | Refund & Cancellation |
 | `/delivery-policy/` | Course Access & Delivery |
 | `/payment-information/` | Payment Information |
+
+## Supabase setup (student login)
+
+1. Create a new project in the [Supabase dashboard](https://supabase.com/dashboard) (name suggestion: `teachmemarketing`).
+2. Open **SQL Editor**, paste and run `supabase/migrations/20251217000000_initial_schema.sql`.
+3. Copy **Project URL** + **anon key** + **service_role key** from **Project Settings → API**.
+4. Create `.env.local` from `.env.example` and fill those values.
+5. Seed the Razorpay test student (1-year access to all courses):
+
+```bash
+npm run seed:razorpay-test
+```
+
+### Razorpay test login
+
+| Field | Value |
+| --- | --- |
+| Email | `razorpay.test@teachmemarketing.live` |
+| Password | `RazorpayTest@2026` |
+
+Purchased courses unlock for **1 year** (`enrollments.access_ends_at`).
 
 ## Edit prices & contact placeholders
 

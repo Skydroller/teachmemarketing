@@ -30,6 +30,7 @@ export default function CoursesPage() {
           <h1>Explore Our Courses</h1>
           <p className="meta">
             Choose the right learning program and develop practical skills for the digital world.
+            Every purchase includes 1-year video access in your student dashboard.
           </p>
         </div>
       </section>

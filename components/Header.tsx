@@ -22,6 +22,7 @@ function isActive(pathname: string, href: string) {
 export default function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const hideMarketingCta = pathname.startsWith("/login") || pathname.startsWith("/signup");
 
   return (
     <header className="site-header">
@@ -57,9 +58,14 @@ export default function Header() {
             ))}
           </nav>
           <div className="nav-actions">
-            <Link className="btn btn-primary btn-sm" href="/courses/" onClick={() => setOpen(false)}>
-              Explore Courses
+            <Link className="btn btn-secondary btn-sm" href="/login/" onClick={() => setOpen(false)}>
+              Student Login
             </Link>
+            {!hideMarketingCta ? (
+              <Link className="btn btn-primary btn-sm" href="/courses/" onClick={() => setOpen(false)}>
+                Explore Courses
+              </Link>
+            ) : null}
           </div>
         </div>
       </div>

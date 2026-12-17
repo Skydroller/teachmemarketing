@@ -15,47 +15,52 @@ export default function HomePage() {
               width={200}
               height={64}
               priority
-              style={{ height: 64, width: "auto", marginBottom: "1.5rem" }}
+              style={{ height: 64, width: "auto", marginBottom: "1.25rem" }}
             />
+            <p className="eyebrow" style={{ marginBottom: "0.75rem" }}>
+              Live online · 1-year course access
+            </p>
             <h1>
               Learn Digital Marketing.
               <br />
               Build Real Skills.
             </h1>
             <p className="lead">
-              Master Google Ads, Meta Ads and AI-powered Website Development with practical, live
-              online training. Learn the skills to grow businesses, manage advertising campaigns and
-              build professional websites.
+              Master Google Ads, Meta Ads and AI-powered Website Development with practical live
+              training — then watch recordings anytime for a full year after purchase.
             </p>
             <div className="hero-actions">
               <Link className="btn btn-primary" href="/courses/">
                 Explore Courses
               </Link>
-              <Link className="btn btn-secondary" href="/contact-us/">
-                Enquire Now
+              <Link className="btn btn-secondary" href="/login/">
+                Student Login
               </Link>
             </div>
+            <p style={{ marginTop: "1.25rem", fontSize: "0.92rem" }}>
+              From {formatPrice(siteConfig.courses[0].price)} · Secure checkout with Razorpay
+            </p>
           </div>
           <div className="hero-visual" aria-hidden="true">
             <div className="hero-orb hero-orb-1" />
             <div className="hero-orb hero-orb-2" />
             <div className="hero-panel">
               <div>
-                <strong>Live online training</strong>
+                <strong>Job-ready marketing skills</strong>
                 <span>Google Ads · Meta Ads · AI Websites</span>
               </div>
               <div className="hero-stats">
                 <div>
-                  <b>30</b>
-                  <small>Day programs</small>
+                  <b>3</b>
+                  <small>Live courses</small>
+                </div>
+                <div>
+                  <b>1 yr</b>
+                  <small>Video access</small>
                 </div>
                 <div>
                   <b>Live</b>
-                  <small>Interactive</small>
-                </div>
-                <div>
-                  <b>Cert</b>
-                  <small>On completion</small>
+                  <small>Mentored</small>
                 </div>
               </div>
             </div>
@@ -63,17 +68,40 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="section" id="courses">
+      <section className="section" style={{ paddingTop: "2.5rem", paddingBottom: "2.5rem" }}>
+        <div className="container">
+          <div className="format-grid">
+            {[
+              { label: "Mode", value: "Live online classes" },
+              { label: "Language", value: "Hinglish" },
+              { label: "Access", value: "1 year after purchase" },
+              { label: "Support", value: "Enrolment help via email" },
+              { label: "Certificate", value: "On completion" },
+              { label: "Payments", value: "Razorpay checkout" },
+            ].map((item) => (
+              <div className="format-item" key={item.label}>
+                <strong>{item.label}</strong>
+                <span>{item.value}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section section-alt" id="courses">
         <div className="container">
           <Reveal className="section-head center">
             <span className="eyebrow">Our Courses</span>
             <h2>Learn Skills That Matter</h2>
-            <p>Structured live programs designed for practical digital marketing and web skills.</p>
+            <p>
+              Structured live programs with practical work — unlock the student dashboard after
+              purchase.
+            </p>
           </Reveal>
           <div className="course-grid">
             {siteConfig.courses.map((course) => (
               <Reveal as="article" className="course-card" key={course.id}>
-                <span className="badge">Live Online</span>
+                <span className="badge">Live Online · 1 year access</span>
                 <h3>{course.name}</h3>
                 <p>{course.description}</p>
                 <div className="course-meta">
@@ -89,7 +117,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="section section-alt">
+      <section className="section">
         <div className="container">
           <Reveal className="section-head center">
             <span className="eyebrow">Why Choose Us</span>
@@ -109,8 +137,8 @@ export default function HomePage() {
               },
               {
                 n: "03",
-                title: "Beginner Friendly",
-                text: "Start learning from the fundamentals.",
+                title: "1-Year Video Access",
+                text: "Revisit recordings from your student dashboard for 12 months.",
               },
               {
                 n: "04",
@@ -130,11 +158,16 @@ export default function HomePage() {
             <Reveal className="cta-band">
               <div>
                 <h2>Ready to Upgrade Your Skills?</h2>
-                <p>Start your learning journey with Teach Me Marketing.</p>
+                <p>Enrol now, or sign in if you already purchased a course.</p>
               </div>
-              <Link className="btn btn-light" href="/contact-us/">
-                Get Started
-              </Link>
+              <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap" }}>
+                <Link className="btn btn-light" href="/courses/">
+                  Get Started
+                </Link>
+                <Link className="btn btn-secondary" href="/login/" style={{ borderColor: "rgba(255,255,255,0.35)", color: "white" }}>
+                  Student Login
+                </Link>
+              </div>
             </Reveal>
           </div>
         </div>

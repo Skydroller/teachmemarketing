@@ -10,7 +10,12 @@ export const siteConfig = {
   phone: "[ADD BUSINESS PHONE]",
   address: "[ADD BUSINESS ADDRESS]",
   supportHours: "Monday to Saturday, 10:00 AM to 6:00 PM IST",
+  accessYears: 1,
   currency: "₹",
+  razorpayTestLogin: {
+    email: "razorpay.test@teachmemarketing.live",
+    password: "RazorpayTest@2026",
+  },
   courses: [
     {
       id: "google-ads",
