@@ -45,23 +45,25 @@ npm run deploy
 
 ### Cloudflare Workers Builds (dashboard)
 
-`npx wrangler deploy` alone fails because OpenNext must be built first.
+`npx wrangler deploy` alone fails — it skips the OpenNext build.
 
-In **Workers → Settings → Build**:
-
-| Setting | Value |
-| --- | --- |
-| **Build command** | `npm run build:worker` |
-| **Deploy command** | `npx opennextjs-cloudflare deploy` |
-
-Or use a single deploy command and leave build empty:
+In **Workers → Settings → Build**, use this (then click **Save**):
 
 | Setting | Value |
 | --- | --- |
-| **Build command** | *(empty)* |
+| **Build command** | *(leave empty)* |
 | **Deploy command** | `npm run deploy` |
 
-Do **not** use only `npx wrangler deploy` — it skips the OpenNext build.
+That single command runs `opennextjs-cloudflare build` then deploy.
+
+Official two-step alternative (also click **Save**):
+
+| Setting | Value |
+| --- | --- |
+| **Build command** | `npx @opennextjs/cloudflare build` |
+| **Deploy command** | `npx @opennextjs/cloudflare deploy` |
+
+If logs still show `Executing user deploy command: npx wrangler deploy`, the new settings were not saved.
 
 ### Contact form delivery (optional)
 
