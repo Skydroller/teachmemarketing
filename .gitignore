@@ -1,8 +1,25 @@
+# dependencies
 node_modules/
+.pnp
+.pnp.js
+
+# next / opennext
+.next/
+out/
+.open-next/
 .wrangler/
-.devtools/
-dist/
-.DS_Store
+
+# env
 .env
+.env*.local
 .dev.vars
+
+# misc
+.DS_Store
+*.pem
 *.log
+npm-debug.log*
+.vercel
+tsconfig.tsbuildinfo
+next-env.d.ts
+cloudflare-env.d.ts

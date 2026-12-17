@@ -1,11 +1,15 @@
 name = "teachmemarketing"
-main = "src/index.js"
+main = ".open-next/worker.js"
 compatibility_date = "2025-12-01"
+compatibility_flags = ["nodejs_compat"]
+upload_source_maps = true
 
 [assets]
-directory = "./public"
+directory = ".open-next/assets"
 binding = "ASSETS"
-not_found_handling = "404-page"
+
+[observability]
+enabled = true
 
 # Optional: set via `wrangler secret put CONTACT_WEBHOOK_URL`
 # [vars]

@@ -15,7 +15,7 @@
   --radius-sm: 10px;
   --shadow: 0 12px 40px rgba(16, 19, 63, 0.08);
   --header-h: 76px;
-  --font: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font: var(--font-sans), "Plus Jakarta Sans", system-ui, sans-serif;
   --max: 1120px;
 }
 

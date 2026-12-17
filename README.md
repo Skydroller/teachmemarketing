@@ -1,6 +1,6 @@
 # Teach Me Marketing
 
-Static HTML website for **Teach Me Marketing**, deployed on **Cloudflare Workers**.
+Next.js (App Router) website for **Teach Me Marketing**, deployed on **Cloudflare Workers** via OpenNext.
 
 ## Pages
 
@@ -21,10 +21,8 @@ Static HTML website for **Teach Me Marketing**, deployed on **Cloudflare Workers
 Update a single file:
 
 ```
-public/js/config.js
+lib/config.ts
 ```
-
-Course prices, durations, phone, and address placeholders all live there.
 
 ## Local development
 
@@ -32,6 +30,8 @@ Course prices, durations, phone, and address placeholders all live there.
 npm install
 npm run dev
 ```
+
+Open [http://localhost:3000](http://localhost:3000).
 
 ## Deploy to Cloudflare Workers
 
@@ -45,14 +45,17 @@ npm run deploy
 
 The contact form posts to `/api/contact`. Without a webhook, it returns an error and asks users to email `hello@teachmemarketing.live` (no fake success).
 
-To enable delivery:
-
 ```bash
 npx wrangler secret put CONTACT_WEBHOOK_URL
 ```
 
-Use any HTTPS endpoint that accepts JSON (Zapier, Make, Formspark, custom API, etc.).
+For local Next.js testing:
+
+```bash
+# .env.local
+CONTACT_WEBHOOK_URL=https://your-webhook.example
+```
 
 ## Brand colours
 
-Defined as CSS variables in `public/css/styles.css` (navy `#10133F`, violet `#4914D8`, and related palette).
+Defined as CSS variables in `app/globals.css` (navy `#10133F`, violet `#4914D8`, and related palette).

@@ -2,7 +2,7 @@
  * Teach Me Marketing — central site configuration
  * Edit prices, contact placeholders, and course details here.
  */
-window.TMM_CONFIG = {
+export const siteConfig = {
   brand: "Teach Me Marketing",
   tagline: "Learn Digital Marketing. Build Real Skills.",
   email: "hello@teachmemarketing.live",
@@ -88,4 +88,14 @@ window.TMM_CONFIG = {
     recordingAccess: "30 Days",
     certificate: "On Successful Completion",
   },
-};
+} as const;
+
+export type Course = (typeof siteConfig.courses)[number];
+
+export function formatPrice(amount: number) {
+  return siteConfig.currency + amount.toLocaleString("en-IN");
+}
+
+export function getCourse(id: string) {
+  return siteConfig.courses.find((course) => course.id === id);
+}

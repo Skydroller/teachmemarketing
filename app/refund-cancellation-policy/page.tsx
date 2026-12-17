@@ -1,30 +1,22 @@
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Refund &amp; Cancellation Policy | Teach Me Marketing</title>
-    <meta name="description" content="Refund and Cancellation Policy for Teach Me Marketing courses." />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="/css/styles.css" />
-    <link rel="icon" href="/images/logo.jpg" />
-  </head>
-  <body>
-    <div id="site-header"></div>
-    <main>
-      <section class="page-hero">
-        <div class="container">
+import type { Metadata } from "next";
+import { siteConfig } from "@/lib/config";
+
+export const metadata: Metadata = {
+  title: "Refund & Cancellation Policy",
+  description: "Refund and Cancellation Policy for Teach Me Marketing courses.",
+};
+
+export default function RefundPage() {
+  return (
+    <>
+      <section className="page-hero">
+        <div className="container">
           <h1>Refund &amp; Cancellation Policy</h1>
-          <p class="meta">Last Updated: 16 December 2026</p>
+          <p className="meta">Last Updated: 16 December 2026</p>
         </div>
       </section>
-      <section class="section">
-        <div class="container legal">
+      <section className="section">
+        <div className="container legal">
           <p>
             At Teach Me Marketing, we aim to provide a clear and transparent enrolment and payment
             experience.
@@ -68,8 +60,7 @@
 
           <h2>How to Request a Refund</h2>
           <p>
-            Email:
-            <a href="mailto:hello@teachmemarketing.live">hello@teachmemarketing.live</a>
+            Email: <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>
           </p>
           <p>Include:</p>
           <ul>
@@ -82,14 +73,12 @@
 
           <h2>Contact</h2>
           <p>
-            Teach Me Marketing<br />
-            <a href="mailto:hello@teachmemarketing.live">hello@teachmemarketing.live</a>
+            Teach Me Marketing
+            <br />
+            <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>
           </p>
         </div>
       </section>
-    </main>
-    <div id="site-footer"></div>
-    <script src="/js/config.js"></script>
-    <script src="/js/site.js"></script>
-  </body>
-</html>
+    </>
+  );
+}

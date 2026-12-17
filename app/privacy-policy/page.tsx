@@ -1,30 +1,22 @@
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Privacy Policy | Teach Me Marketing</title>
-    <meta name="description" content="Privacy Policy for Teach Me Marketing." />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="/css/styles.css" />
-    <link rel="icon" href="/images/logo.jpg" />
-  </head>
-  <body>
-    <div id="site-header"></div>
-    <main>
-      <section class="page-hero">
-        <div class="container">
+import type { Metadata } from "next";
+import { siteConfig } from "@/lib/config";
+
+export const metadata: Metadata = {
+  title: "Privacy Policy",
+  description: "Privacy Policy for Teach Me Marketing.",
+};
+
+export default function PrivacyPage() {
+  return (
+    <>
+      <section className="page-hero">
+        <div className="container">
           <h1>Privacy Policy</h1>
-          <p class="meta">Last Updated: 16 December 2026</p>
+          <p className="meta">Last Updated: 16 December 2026</p>
         </div>
       </section>
-      <section class="section">
-        <div class="container legal">
+      <section className="section">
+        <div className="container legal">
           <p>
             At Teach Me Marketing, we respect your privacy and are committed to protecting the
             personal information you share with us.
@@ -93,12 +85,11 @@
           <p>Changes will be published on this page.</p>
 
           <h2>Contact</h2>
-          <p><a href="mailto:hello@teachmemarketing.live">hello@teachmemarketing.live</a></p>
+          <p>
+            <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>
+          </p>
         </div>
       </section>
-    </main>
-    <div id="site-footer"></div>
-    <script src="/js/config.js"></script>
-    <script src="/js/site.js"></script>
-  </body>
-</html>
+    </>
+  );
+}
