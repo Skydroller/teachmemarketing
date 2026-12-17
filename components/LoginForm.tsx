@@ -34,8 +34,12 @@ export default function LoginForm() {
 
       router.replace(next);
       router.refresh();
-    } catch {
-      setError("Unable to sign in. Check your Supabase configuration.");
+    } catch (err) {
+      setError(
+        err instanceof Error
+          ? err.message
+          : "Unable to sign in. Check your Supabase configuration."
+      );
     } finally {
       setPending(false);
     }

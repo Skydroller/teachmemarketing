@@ -16,6 +16,12 @@ binding = "ASSETS"
 [observability]
 enabled = true
 
-# Optional: set via `wrangler secret put CONTACT_WEBHOOK_URL`
-# [vars]
-# CONTACT_WEBHOOK_URL = ""
+# Public client env (also in .env.production for Next build inlining)
+[vars]
+NEXT_PUBLIC_SUPABASE_URL = "https://cnzjajuutceocvnqymhf.supabase.co"
+NEXT_PUBLIC_SUPABASE_ANON_KEY = "sb_publishable_KlVKfM9vXNNIL47WwxC9WQ_HWPGHqkZ"
+
+# Optional secrets:
+# npx wrangler secret put SUPABASE_SERVICE_ROLE_KEY
+# npx wrangler secret put CONTACT_WEBHOOK_URL
+
