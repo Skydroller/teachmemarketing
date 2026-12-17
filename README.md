@@ -35,11 +35,33 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ## Deploy to Cloudflare Workers
 
+### Local deploy
+
 ```bash
 npm install
 npx wrangler login
 npm run deploy
 ```
+
+### Cloudflare Workers Builds (dashboard)
+
+`npx wrangler deploy` alone fails because OpenNext must be built first.
+
+In **Workers → Settings → Build**:
+
+| Setting | Value |
+| --- | --- |
+| **Build command** | `npm run build:worker` |
+| **Deploy command** | `npx opennextjs-cloudflare deploy` |
+
+Or use a single deploy command and leave build empty:
+
+| Setting | Value |
+| --- | --- |
+| **Build command** | *(empty)* |
+| **Deploy command** | `npm run deploy` |
+
+Do **not** use only `npx wrangler deploy` — it skips the OpenNext build.
 
 ### Contact form delivery (optional)
 
