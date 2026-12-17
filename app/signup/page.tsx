@@ -13,7 +13,7 @@ export default function SignupPage() {
         <div className="form-card">
           <span className="eyebrow">Students</span>
           <h1 style={{ fontSize: "1.8rem" }}>Create account</h1>
-          <p>Sign up to enrol and access your courses after purchase.</p>
+          <p>Sign up with your name, phone number and email to access purchased courses.</p>
           <SignupForm />
         </div>
       </div>

@@ -825,6 +825,51 @@ textarea {
   display: none;
 }
 
+.field-hint {
+  margin: 0.35rem 0 0;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.phone-field {
+  display: flex;
+  align-items: stretch;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--white);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.phone-field:focus-within {
+  border-color: var(--violet);
+  box-shadow: 0 0 0 3px rgba(73, 20, 216, 0.12);
+}
+
+.phone-prefix {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 0.9rem;
+  background: var(--lavender);
+  color: var(--navy);
+  font-weight: 700;
+  font-size: 0.95rem;
+  border-right: 1.5px solid var(--border);
+  flex-shrink: 0;
+}
+
+.phone-field input {
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.phone-field input:focus {
+  outline: none;
+  border: none;
+  box-shadow: none;
+}
+
 .field-error.show {
   display: block;
 }

@@ -5,10 +5,17 @@ import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { createClient } from "@/lib/supabase/client";
 
+function normalizeIndianMobile(value: string) {
+  const digits = value.replace(/\D/g, "");
+  if (digits.length === 12 && digits.startsWith("91")) return digits.slice(2);
+  if (digits.length === 11 && digits.startsWith("0")) return digits.slice(1);
+  return digits;
+}
+
 export default function SignupForm() {
   const router = useRouter();
   const [fullName, setFullName] = useState("");
-  const [mobile, setMobile] = useState("");
+  const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -19,6 +26,13 @@ export default function SignupForm() {
     e.preventDefault();
     setError(null);
     setMessage(null);
+
+    const mobile = normalizeIndianMobile(phone);
+    if (!/^[6-9]\d{9}$/.test(mobile)) {
+      setError("Enter a valid 10-digit Indian mobile number.");
+      return;
+    }
+
     setPending(true);
 
     try {
@@ -29,7 +43,8 @@ export default function SignupForm() {
         options: {
           data: {
             full_name: fullName.trim(),
-            mobile: mobile.trim(),
+            mobile,
+            phone: `+91${mobile}`,
           },
         },
       });
@@ -39,15 +54,27 @@ export default function SignupForm() {
         return;
       }
 
-      if (data.session) {
-        router.replace("/dashboard");
-        router.refresh();
-        return;
+      if (data.user) {
+        // Keep profiles.mobile in sync when session exists (email confirm may be off)
+        if (data.session) {
+          await supabase
+            .from("profiles")
+            .update({ full_name: fullName.trim(), mobile })
+            .eq("id", data.user.id);
+
+          router.replace("/dashboard");
+          router.refresh();
+          return;
+        }
       }
 
       setMessage("Account created. Check your email to confirm, then sign in.");
-    } catch {
-      setError("Unable to sign up. Check your Supabase configuration.");
+    } catch (err) {
+      setError(
+        err instanceof Error
+          ? err.message
+          : "Unable to sign up. Check your Supabase configuration."
+      );
     } finally {
       setPending(false);
     }
@@ -64,20 +91,34 @@ export default function SignupForm() {
           required
           value={fullName}
           onChange={(e) => setFullName(e.target.value)}
+          placeholder="Your full name"
         />
       </div>
+
       <div>
-        <label htmlFor="mobile">Mobile number</label>
-        <input
-          id="mobile"
-          type="tel"
-          autoComplete="tel"
-          required
-          value={mobile}
-          onChange={(e) => setMobile(e.target.value)}
-          placeholder="10-digit mobile"
-        />
+        <label htmlFor="phone">Phone number</label>
+        <div className="phone-field">
+          <span className="phone-prefix" aria-hidden="true">
+            +91
+          </span>
+          <input
+            id="phone"
+            type="tel"
+            inputMode="numeric"
+            autoComplete="tel-national"
+            required
+            maxLength={10}
+            value={phone}
+            onChange={(e) => setPhone(e.target.value.replace(/\D/g, "").slice(0, 10))}
+            placeholder="10-digit mobile"
+            aria-describedby="phone-help"
+          />
+        </div>
+        <p id="phone-help" className="field-hint">
+          We&apos;ll use this for enrolment and class updates.
+        </p>
       </div>
+
       <div>
         <label htmlFor="email">Email</label>
         <input
@@ -87,8 +128,10 @@ export default function SignupForm() {
           required
           value={email}
           onChange={(e) => setEmail(e.target.value)}
+          placeholder="you@example.com"
         />
       </div>
+
       <div>
         <label htmlFor="password">Password</label>
         <input
