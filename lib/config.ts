@@ -12,6 +12,11 @@ export const siteConfig = {
   supportHours: "Monday to Saturday, 10:00 AM to 6:00 PM IST",
   accessYears: 1,
   currency: "₹",
+  social: {
+    instagram: "https://www.instagram.com/",
+    facebook: "https://www.facebook.com/",
+    youtube: "https://www.youtube.com/",
+  },
   razorpayTestLogin: {
     email: "razorpay.test@teachmemarketing.live",
     password: "RazorpayTest@2026",
