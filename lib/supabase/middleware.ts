@@ -31,7 +31,7 @@ export async function updateSession(request: NextRequest) {
   } = await supabase.auth.getUser();
 
   const path = request.nextUrl.pathname;
-  const isAuthPage = path.startsWith("/login") || path.startsWith("/signup");
+  const isAuthPage = path.startsWith("/login");
   const isDashboard = path.startsWith("/dashboard");
 
   if (isDashboard && !user) {

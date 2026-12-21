@@ -163,16 +163,6 @@ function LoginIcon() {
   );
 }
 
-function SignupIcon() {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true" width="14" height="14" fill="none">
-      <circle cx="12" cy="8" r="3" stroke="currentColor" strokeWidth="1.7" />
-      <path d="M6 18.5c1.2-2.6 3.2-3.9 6-3.9" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
-      <path d="M16.5 14.5v5M14 17h5" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
-    </svg>
-  );
-}
-
 const quickLinks: { href: string; label: string; icon: ReactNode }[] = [
   { href: "/", label: "Home", icon: <HomeIcon /> },
   { href: "/checkout/", label: "Enrol Now", icon: <CoursesIcon /> },
@@ -284,10 +274,6 @@ export default function Footer() {
             <Link className="footer-bottom-link" href="/login/">
               <LoginIcon />
               Login
-            </Link>
-            <Link className="footer-bottom-link" href="/signup/">
-              <SignupIcon />
-              Sign up
             </Link>
           </div>
         </div>

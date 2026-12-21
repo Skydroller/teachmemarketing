@@ -39,7 +39,6 @@ function MarqueeIcon({ type }: { type: string }) {
 export default function Header() {
   const pathname = usePathname();
   const onLogin = pathname.startsWith("/login");
-  const onSignup = pathname.startsWith("/signup");
   const baseItems = siteConfig.announceMarquee;
   const marqueeItems = Array.from({ length: 8 }, (_, i) => baseItems[i % baseItems.length]);
 
@@ -78,13 +77,6 @@ export default function Header() {
               aria-current={onLogin ? "page" : undefined}
             >
               Login
-            </Link>
-            <Link
-              className={`btn btn-primary btn-sm${onSignup ? " active" : ""}`}
-              href="/signup/"
-              aria-current={onSignup ? "page" : undefined}
-            >
-              Sign up
             </Link>
           </div>
         </div>

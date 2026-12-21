@@ -13,7 +13,6 @@ Next.js (App Router) website for **Teach Me Marketing**, deployed on **Cloudflar
 | `/checkout/success/` | Post-payment success + auto login |
 | `/contact-us/` | Contact Us |
 | `/login/` | Student login |
-| `/signup/` | Student signup |
 | `/dashboard/` | Student dashboard (auth required) |
 | `/terms-and-conditions/` | Terms & Conditions |
 | `/privacy-policy/` | Privacy Policy |
