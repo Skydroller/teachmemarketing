@@ -5,6 +5,9 @@
 export const siteConfig = {
   brand: "Teach Me Marketing",
   tagline: "The Ultimate Digital Marketing Course 2027",
+  footerDescription:
+    "Teach Me Marketing is your destination to master Google Ads, Meta Ads, and Website Development. Learn practical, industry-relevant skills through expert-led training, live sessions, and real-world projects. Build your skills, grow your career, and turn your knowledge into opportunities.",
+  footerMotto: "Learn. Practice. Grow.",
   announceMarquee: "Limited time grabber deal",
   googleRating: {
     score: "4.5/5",
@@ -17,6 +20,10 @@ export const siteConfig = {
   supportHours: "Monday to Saturday, 10:00 AM to 6:00 PM IST",
   accessYears: 1,
   currency: "₹",
+  offer: {
+    mrp: 5999,
+    price: 999,
+  },
   offices: [
     {
       city: "Gurugram",

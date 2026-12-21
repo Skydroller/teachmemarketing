@@ -31,7 +31,7 @@ export default function Header() {
       <header className="site-header">
         <div className="container header-inner">
           <Link className="logo" href="/" aria-label={`${siteConfig.brand} home`}>
-            <Image src="/images/logo.png" alt={siteConfig.brand} width={168} height={56} priority />
+            <Image src="/images/logo.webp" alt={siteConfig.brand} width={168} height={56} priority />
           </Link>
 
           <div className="nav-actions header-auth">

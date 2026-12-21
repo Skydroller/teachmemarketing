@@ -72,14 +72,41 @@ export default function HomePage() {
               </li>
             </ul>
             <div className="hero-actions">
-              <Link className="btn btn-primary btn-reflect" href="/courses/">
+              <Link className="btn btn-enroll btn-reflect" href="/courses/">
                 Enroll now
+                <span className="btn-enroll-arrow" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none">
+                    <path
+                      d="M5 12h12.5M13 6.5 18.5 12 13 17.5"
+                      stroke="url(#enrollArrowGrad)"
+                      strokeWidth="2.1"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                    <defs>
+                      <linearGradient id="enrollArrowGrad" x1="5" y1="6" x2="19" y2="18" gradientUnits="userSpaceOnUse">
+                        <stop stopColor="#F5F7FA" />
+                        <stop offset="0.5" stopColor="#C8CDD5" />
+                        <stop offset="1" stopColor="#8E959E" />
+                      </linearGradient>
+                    </defs>
+                  </svg>
+                </span>
               </Link>
             </div>
+            <p className="hero-per-day">Enroll Now For Just ₹2.7 per day</p>
+            <Image
+              src="/images/aspirants-mentored.webp"
+              alt="1 Lakh+ aspirants mentored"
+              width={360}
+              height={105}
+              className="hero-aspirants"
+              priority
+            />
           </div>
           <div className="hero-visual">
             <Image
-              src="/images/hero.png"
+              src="/images/hero.webp"
               alt="Digital marketing instructor with Google, Meta, YouTube and website tools"
               width={655}
               height={655}

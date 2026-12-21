@@ -285,6 +285,41 @@ p {
   color: var(--white);
 }
 
+.btn-enroll {
+  min-width: 220px;
+  padding: 1rem 1.85rem;
+  gap: 0.7rem;
+  font-size: 1rem;
+  letter-spacing: 0.01em;
+  color: var(--white);
+  background: linear-gradient(135deg, #ff4d4d 0%, #e11d2e 48%, #b10f1e 100%);
+  box-shadow: 0 10px 28px rgba(196, 22, 38, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.btn-enroll:hover {
+  color: var(--white);
+  background: linear-gradient(135deg, #ff6262 0%, #ef2436 48%, #c41224 100%);
+  box-shadow: 0 12px 30px rgba(196, 22, 38, 0.42);
+}
+
+.btn-enroll-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.06));
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+.btn-enroll-arrow svg {
+  display: block;
+  filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.35));
+}
+
 .btn-secondary {
   background: transparent;
   color: var(--navy);
@@ -464,6 +499,22 @@ p {
   display: flex;
   flex-wrap: wrap;
   gap: 0.85rem;
+}
+
+.hero-per-day {
+  margin: 0.85rem 0 0;
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--navy);
+  letter-spacing: -0.01em;
+}
+
+.hero-aspirants {
+  display: block;
+  width: min(100%, 340px);
+  height: auto;
+  margin-top: 1.1rem;
 }
 
 .btn-reflect {
@@ -1099,11 +1150,13 @@ textarea.invalid {
   opacity: 0;
   pointer-events: none;
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
-  background: rgba(255, 255, 255, 0.94);
+  background:
+    linear-gradient(90deg, rgba(255, 77, 77, 0.08), transparent 28%, transparent 72%, rgba(73, 20, 216, 0.08)),
+    rgba(255, 255, 255, 0.96);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border-top: 1px solid rgba(16, 19, 63, 0.1);
-  box-shadow: 0 -12px 36px rgba(16, 19, 63, 0.1);
+  box-shadow: 0 -12px 36px rgba(16, 19, 63, 0.12);
 }
 
 .sticky-enroll.is-visible {
@@ -1117,15 +1170,29 @@ textarea.invalid {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding: 0.75rem 0;
-  min-height: 64px;
+  padding: 0.85rem 0;
+  min-height: 72px;
 }
 
 .sticky-enroll-copy {
   display: flex;
   flex-direction: column;
-  gap: 0.15rem;
+  gap: 0.28rem;
   min-width: 0;
+}
+
+.sticky-enroll-badge {
+  display: inline-flex;
+  align-self: flex-start;
+  width: fit-content;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  background: rgba(225, 29, 46, 0.1);
+  color: #c41224;
+  font-size: 0.68rem;
+  font-weight: 750;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
 .sticky-enroll-copy strong {
@@ -1139,28 +1206,148 @@ textarea.invalid {
   text-overflow: ellipsis;
 }
 
-.sticky-enroll-copy span {
-  font-size: 0.78rem;
-  font-weight: 600;
-  color: var(--text-muted);
+.sticky-enroll-price {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.45rem 0.65rem;
+}
+
+.sticky-enroll-mrp {
+  font-size: 0.88rem;
+  font-weight: 650;
+  color: rgba(16, 19, 63, 0.45);
+  text-decoration: line-through;
+  text-decoration-thickness: 1.5px;
+}
+
+.sticky-enroll-deal {
+  font-family: var(--font-heading);
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #c41224;
+  line-height: 1;
+}
+
+.sticky-enroll-save {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #1f9d55;
+  background: rgba(31, 157, 85, 0.1);
+  padding: 0.18rem 0.45rem;
+  border-radius: 999px;
+}
+
+.sticky-enroll-timer {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-shrink: 0;
+}
+
+.timer-unit {
+  min-width: 46px;
+  padding: 0.35rem 0.4rem;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #1a1f4a 0%, #10133f 100%);
+  color: #fff;
+  text-align: center;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.timer-unit strong {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: 750;
+  letter-spacing: 0.04em;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.timer-unit span {
+  display: block;
+  margin-top: 0.12rem;
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.timer-sep {
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  font-weight: 750;
+  color: var(--navy);
+  opacity: 0.45;
+  padding-bottom: 0.55rem;
 }
 
 .sticky-enroll-cta {
   flex-shrink: 0;
+  min-width: 190px;
+}
+
+@media (max-width: 900px) {
+  .sticky-enroll-copy strong {
+    display: none;
+  }
+
+  .sticky-enroll-badge {
+    display: none;
+  }
 }
 
 @media (max-width: 720px) {
-  .sticky-enroll-copy strong {
-    font-size: 0.86rem;
-    white-space: normal;
-  }
-
   .sticky-enroll-inner {
     padding: 0.7rem 0;
+    gap: 0.65rem;
+  }
+
+  .sticky-enroll-copy {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .sticky-enroll-deal {
+    font-size: 1.15rem;
+  }
+
+  .sticky-enroll-save {
+    display: none;
   }
 
   .sticky-enroll-cta {
-    padding: 0.75rem 1.1rem;
+    min-width: 0;
+    padding: 0.8rem 1rem;
+    font-size: 0.9rem;
+  }
+
+  .sticky-enroll-timer {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .sticky-enroll-inner {
+    flex-wrap: wrap;
+  }
+
+  .timer-unit {
+    min-width: 40px;
+    padding: 0.3rem 0.28rem;
+  }
+
+  .timer-unit strong {
+    font-size: 0.9rem;
+  }
+
+  .btn-enroll {
+    min-width: 0;
+    width: auto;
+    max-width: none;
   }
 }
 
@@ -1190,13 +1377,22 @@ textarea.invalid {
   padding: 0.3rem 0.55rem;
 }
 
-.footer-brand .tagline {
-  color: rgba(255, 255, 255, 0.9);
-  font-weight: 650;
+.footer-brand .footer-desc {
+  color: rgba(255, 255, 255, 0.68);
+  font-weight: 500;
+  font-size: 0.86rem;
+  margin: 0 0 0.65rem;
+  max-width: 22rem;
+  line-height: 1.55;
+}
+
+.footer-brand .footer-motto {
+  color: rgba(255, 255, 255, 0.92);
+  font-family: var(--font-heading);
+  font-weight: 750;
   font-size: 0.95rem;
-  margin: 0 0 1rem;
-  max-width: 18rem;
-  line-height: 1.45;
+  margin: 0 0 1.1rem;
+  letter-spacing: -0.01em;
 }
 
 .footer-social {

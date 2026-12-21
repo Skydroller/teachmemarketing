@@ -194,8 +194,9 @@ export default function Footer() {
       <div className="container">
         <div className="footer-top">
           <div className="footer-brand">
-            <Image src="/images/logo.png" alt={siteConfig.brand} width={150} height={50} />
-            <p className="tagline">{siteConfig.tagline}</p>
+            <Image src="/images/logo.webp" alt={siteConfig.brand} width={150} height={50} />
+            <p className="footer-desc">{siteConfig.footerDescription}</p>
+            <p className="footer-motto">{siteConfig.footerMotto}</p>
             <div className="footer-social" aria-label="Social media">
               <a
                 href={siteConfig.social.instagram}
