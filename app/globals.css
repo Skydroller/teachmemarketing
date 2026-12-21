@@ -222,6 +222,12 @@ p {
   margin-left: auto;
 }
 
+.header-login {
+  min-width: 7.5rem;
+  padding-inline: 1.45rem;
+  justify-content: center;
+}
+
 .header-auth .btn.active {
   box-shadow: 0 0 0 2px rgba(73, 20, 216, 0.2);
 }
@@ -1059,6 +1065,92 @@ p {
 .checkout-creds code {
   font-weight: 700;
   color: var(--navy);
+}
+
+.mentors-section {
+  background:
+    radial-gradient(ellipse 45% 50% at 85% 15%, rgba(117, 71, 245, 0.08), transparent 55%),
+    linear-gradient(180deg, #ffffff 0%, #f7f6fc 100%);
+}
+
+.mentors-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.mentor {
+  text-align: left;
+  padding: 1rem 1rem 1.25rem;
+  border: 1.5px solid rgba(73, 20, 216, 0.28);
+  border-radius: var(--radius);
+  background: var(--white);
+  box-shadow: 0 10px 28px rgba(73, 20, 216, 0.06);
+}
+
+.mentor:nth-child(1) {
+  border-color: rgba(73, 20, 216, 0.35);
+}
+
+.mentor:nth-child(2) {
+  border-color: rgba(8, 102, 255, 0.4);
+}
+
+.mentor:nth-child(3) {
+  border-color: rgba(234, 67, 53, 0.35);
+}
+
+.mentor-photo {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 14px;
+  overflow: hidden;
+  margin-bottom: 1.1rem;
+  background: linear-gradient(160deg, #ebe8f8, #f5f5fa);
+}
+
+.mentor-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+  transition: transform 0.45s ease;
+}
+
+.mentor:hover .mentor-image {
+  transform: scale(1.04);
+}
+
+.mentor h3 {
+  margin: 0 0 0.3rem;
+  font-size: 1.2rem;
+}
+
+.mentor-role {
+  margin: 0 0 0.95rem;
+  color: var(--violet);
+  font-size: 0.92rem;
+  font-weight: 650;
+  line-height: 1.4;
+}
+
+.mentor-skills {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.mentor-skills li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  line-height: 1.45;
 }
 
 .course-detail {
@@ -2388,6 +2480,12 @@ textarea.invalid {
 
   .checkout-panel {
     position: static;
+  }
+
+  .mentors-grid {
+    grid-template-columns: 1fr;
+    max-width: 420px;
+    margin-inline: auto;
   }
 
   .audience-layout {

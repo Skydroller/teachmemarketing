@@ -359,6 +359,89 @@ export default function HomePage() {
         </div>
       </section>
 
+      <section className="section mentors-section" id="mentors">
+        <div className="container">
+          <Reveal className="section-head center">
+            <h2>Meet Your Mentors</h2>
+            <p>Learn directly from experts. Build skills that businesses actually need.</p>
+          </Reveal>
+
+          <div className="mentors-grid">
+            {[
+              {
+                name: "Mr. Sahaj Baveja",
+                role: "Content Strategist & Digital Marketing Mentor",
+                image: "/images/mentor-sahaj.webp",
+                skills: [
+                  "Content Planning & Strategy",
+                  "Social Media Content Creation",
+                  "Brand Positioning & Storytelling",
+                  "Personal Branding",
+                  "Content Marketing for Business Growth",
+                ],
+              },
+              {
+                name: "Mr. Arjun Malhotra",
+                role: "Agency Founder & Meta Ads Expert",
+                image: "/images/mentor-arjun.webp",
+                skills: [
+                  "Facebook & Instagram Ads",
+                  "Meta Ads Campaign Management",
+                  "Lead Generation & Performance Marketing",
+                  "Scaling Businesses Through Paid Advertising",
+                  "Agency Management & Client Handling",
+                ],
+              },
+              {
+                name: "Ms. Aanya Mehta",
+                role: "Google Ads & Performance Marketing Expert",
+                image: "/images/mentor-aanya.webp",
+                skills: [
+                  "Google Search Ads",
+                  "Performance Max Campaigns",
+                  "YouTube & Display Advertising",
+                  "Google Analytics & Conversion Tracking",
+                  "Paid Marketing Strategies",
+                ],
+              },
+            ].map((mentor) => (
+              <Reveal className="mentor" key={mentor.name}>
+                <div className="mentor-photo">
+                  <Image
+                    src={mentor.image}
+                    alt={mentor.name}
+                    width={320}
+                    height={320}
+                    className="mentor-image"
+                    quality={90}
+                  />
+                </div>
+                <h3>{mentor.name}</h3>
+                <p className="mentor-role">{mentor.role}</p>
+                <ul className="mentor-skills">
+                  {mentor.skills.map((skill) => (
+                    <li key={skill}>
+                      <span className="gains-check" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none">
+                          <path
+                            d="m7.5 12.2 2.6 2.6 6.4-6.6"
+                            stroke="currentColor"
+                            strokeWidth="2"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          />
+                        </svg>
+                      </span>
+                      <span>{skill}</span>
+                    </li>
+                  ))}
+                </ul>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section className="section" style={{ paddingTop: "2.5rem", paddingBottom: "2.5rem" }}>
         <div className="container">
           <div className="format-grid">

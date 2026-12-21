@@ -72,7 +72,7 @@ export default function Header() {
 
           <div className="nav-actions header-auth">
             <Link
-              className={`btn btn-secondary btn-sm${onLogin ? " active" : ""}`}
+              className={`btn btn-primary btn-sm header-login${onLogin ? " active" : ""}`}
               href="/login/"
               aria-current={onLogin ? "page" : undefined}
             >
