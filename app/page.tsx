@@ -9,14 +9,6 @@ export default function HomePage() {
       <section className="hero">
         <div className="container hero-grid">
           <div className="hero-copy">
-            <Image
-              src="/images/logo.png"
-              alt={siteConfig.brand}
-              width={220}
-              height={73}
-              priority
-              style={{ height: 64, width: "auto", marginBottom: "1.25rem" }}
-            />
             <h1>The Ultimate Digital Marketing Course 2027</h1>
             <p className="lead">
               Learn Google Ads, Facebook Instagram Ads, Youtube Ads, Website Development from
