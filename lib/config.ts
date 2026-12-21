@@ -4,7 +4,7 @@
  */
 export const siteConfig = {
   brand: "Teach Me Marketing",
-  tagline: "Learn Digital Marketing. Build Real Skills.",
+  tagline: "The Ultimate Digital Marketing Course 2027",
   email: "hello@teachmemarketing.live",
   website: "www.teachmemarketing.live",
   phone: "[ADD BUSINESS PHONE]",

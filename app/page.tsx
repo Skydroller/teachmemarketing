@@ -18,23 +18,18 @@ export default function HomePage() {
               style={{ height: 64, width: "auto", marginBottom: "1.25rem" }}
             />
             <p className="eyebrow" style={{ marginBottom: "0.75rem" }}>
-              Live online · 1-year course access
+              Pre-recorded · 1-year access
             </p>
-            <h1>
-              Learn Digital Marketing.
-              <br />
-              Build Real Skills.
-            </h1>
+            <h1>The Ultimate Digital Marketing Course 2027</h1>
             <p className="lead">
-              Master Google Ads, Meta Ads and AI-powered Website Development with practical live
-              training — then watch recordings anytime for a full year after purchase.
+              Learn Google Ads, Facebook Instagram Ads, Youtube Ads, Website Development from
+              scratch to advanced campaign strategies with this comprehensive pre-recorded course.
+              Master audience targeting, ad creatives, tracking, optimisation, scaling, and
+              AI-powered workflows through practical, step-by-step lessons.
             </p>
             <div className="hero-actions">
               <Link className="btn btn-primary" href="/courses/">
-                Explore Courses
-              </Link>
-              <Link className="btn btn-secondary" href="/login/">
-                Student Login
+                Enroll now
               </Link>
             </div>
             <p style={{ marginTop: "1.25rem", fontSize: "0.92rem" }}>
@@ -46,21 +41,21 @@ export default function HomePage() {
             <div className="hero-orb hero-orb-2" />
             <div className="hero-panel">
               <div>
-                <strong>Job-ready marketing skills</strong>
-                <span>Google Ads · Meta Ads · AI Websites</span>
+                <strong>Ultimate Marketing Course 2027</strong>
+                <span>Google · Meta · YouTube · Websites</span>
               </div>
               <div className="hero-stats">
                 <div>
-                  <b>3</b>
-                  <small>Live courses</small>
+                  <b>4</b>
+                  <small>Core skills</small>
                 </div>
                 <div>
                   <b>1 yr</b>
                   <small>Video access</small>
                 </div>
                 <div>
-                  <b>Live</b>
-                  <small>Mentored</small>
+                  <b>AI</b>
+                  <small>Workflows</small>
                 </div>
               </div>
             </div>

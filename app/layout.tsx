@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     template: `%s | ${siteConfig.brand}`,
   },
   description:
-    "Master Google Ads, Meta Ads and AI-powered Website Development with practical, live online training.",
+    "The Ultimate Digital Marketing Course 2027 — learn Google Ads, Facebook Instagram Ads, YouTube Ads and Website Development with practical, step-by-step lessons.",
   icons: {
     icon: [
       { url: "/favicon.ico" },
