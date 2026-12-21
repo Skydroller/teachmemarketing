@@ -8,10 +8,20 @@ export const siteConfig = {
   email: "hello@teachmemarketing.live",
   website: "www.teachmemarketing.live",
   phone: "[ADD BUSINESS PHONE]",
-  address: "[ADD BUSINESS ADDRESS]",
+  address: "Plot 18, Moulseri Avenue, DLF Phase III, Gurugram, Haryana 122002",
   supportHours: "Monday to Saturday, 10:00 AM to 6:00 PM IST",
   accessYears: 1,
   currency: "₹",
+  offices: [
+    {
+      city: "Gurugram",
+      address: "Plot 18, Moulseri Avenue, DLF Phase III, Gurugram, Haryana 122002",
+    },
+    {
+      city: "Mumbai",
+      address: "Level 7, One BKC, Bandra Kurla Complex, Mumbai, Maharashtra 400051",
+    },
+  ],
   social: {
     instagram: "https://www.instagram.com/",
     facebook: "https://www.facebook.com/",

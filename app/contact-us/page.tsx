@@ -47,10 +47,12 @@ export default function ContactPage() {
                 <strong>Phone</strong>
                 <span>{siteConfig.phone}</span>
               </li>
-              <li>
-                <strong>Address</strong>
-                <span>{siteConfig.address}</span>
-              </li>
+              {siteConfig.offices.map((office) => (
+                <li key={office.city}>
+                  <strong>{office.city}</strong>
+                  <span>{office.address}</span>
+                </li>
+              ))}
               <li>
                 <strong>Support Hours</strong>
                 <span>{siteConfig.supportHours}</span>

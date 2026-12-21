@@ -107,6 +107,15 @@ export default function Footer() {
           </div>
         </div>
 
+        <div className="footer-offices">
+          {siteConfig.offices.map((office) => (
+            <address className="footer-office" key={office.city}>
+              <strong>{office.city}</strong>
+              <span>{office.address}</span>
+            </address>
+          ))}
+        </div>
+
         <div className="footer-bottom">
           <span>© 2026 {siteConfig.brand}. All Rights Reserved.</span>
           <div className="footer-bottom-links">

@@ -1010,6 +1010,37 @@ textarea.invalid {
   font-size: 0.8rem !important;
 }
 
+.footer-offices {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem 1.5rem;
+  margin-bottom: 1.5rem;
+  padding: 1.15rem 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.footer-office {
+  margin: 0;
+  font-style: normal;
+}
+
+.footer-office strong {
+  display: block;
+  color: rgba(255, 255, 255, 0.9);
+  font-family: var(--font-heading);
+  font-size: 0.92rem;
+  font-weight: 700;
+  margin-bottom: 0.35rem;
+}
+
+.footer-office span {
+  display: block;
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 0.82rem;
+  line-height: 1.45;
+  max-width: 18rem;
+}
+
 .footer-bottom {
   border-top: 1px solid rgba(255, 255, 255, 0.08);
   padding-top: 1.1rem;
@@ -1084,6 +1115,10 @@ textarea.invalid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
+  .footer-offices {
+    grid-template-columns: 1fr 1fr;
+  }
+
   .feature-grid {
     grid-template-columns: 1fr 1fr;
   }
@@ -1142,6 +1177,10 @@ textarea.invalid {
   .footer-links {
     grid-template-columns: 1fr 1fr;
     gap: 1.25rem;
+  }
+
+  .footer-offices {
+    grid-template-columns: 1fr;
   }
 
   .hero {
