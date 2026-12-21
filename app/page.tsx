@@ -17,9 +17,6 @@ export default function HomePage() {
               priority
               style={{ height: 64, width: "auto", marginBottom: "1.25rem" }}
             />
-            <p className="eyebrow" style={{ marginBottom: "0.75rem" }}>
-              Pre-recorded · 1-year access
-            </p>
             <h1>The Ultimate Digital Marketing Course 2027</h1>
             <p className="lead">
               Learn Google Ads, Facebook Instagram Ads, Youtube Ads, Website Development from
