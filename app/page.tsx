@@ -33,29 +33,15 @@ export default function HomePage() {
               From {formatPrice(siteConfig.courses[0].price)} · Secure checkout with Razorpay
             </p>
           </div>
-          <div className="hero-visual" aria-hidden="true">
-            <div className="hero-orb hero-orb-1" />
-            <div className="hero-orb hero-orb-2" />
-            <div className="hero-panel">
-              <div>
-                <strong>Ultimate Marketing Course 2027</strong>
-                <span>Google · Meta · YouTube · Websites</span>
-              </div>
-              <div className="hero-stats">
-                <div>
-                  <b>4</b>
-                  <small>Core skills</small>
-                </div>
-                <div>
-                  <b>1 yr</b>
-                  <small>Video access</small>
-                </div>
-                <div>
-                  <b>AI</b>
-                  <small>Workflows</small>
-                </div>
-              </div>
-            </div>
+          <div className="hero-visual">
+            <Image
+              src="/images/hero.png"
+              alt="Digital marketing instructor with Google, Meta, YouTube and website tools"
+              width={655}
+              height={655}
+              priority
+              className="hero-image"
+            />
           </div>
         </div>
       </section>
