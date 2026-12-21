@@ -28,7 +28,7 @@ export default function Header() {
     <header className="site-header">
       <div className="container header-inner">
         <Link className="logo" href="/" aria-label={`${siteConfig.brand} home`}>
-          <Image src="/images/logo.jpg" alt={siteConfig.brand} width={160} height={48} priority />
+          <Image src="/images/logo.png" alt={siteConfig.brand} width={168} height={56} priority />
         </Link>
 
         <button

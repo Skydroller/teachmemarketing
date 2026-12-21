@@ -10,10 +10,10 @@ export default function HomePage() {
         <div className="container hero-grid">
           <div className="hero-copy">
             <Image
-              src="/images/logo.jpg"
+              src="/images/logo.png"
               alt={siteConfig.brand}
-              width={200}
-              height={64}
+              width={220}
+              height={73}
               priority
               style={{ height: 64, width: "auto", marginBottom: "1.25rem" }}
             />

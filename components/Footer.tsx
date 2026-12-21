@@ -8,7 +8,7 @@ export default function Footer() {
       <div className="container">
         <div className="footer-grid">
           <div className="footer-brand">
-            <Image src="/images/logo.jpg" alt={siteConfig.brand} width={160} height={52} />
+            <Image src="/images/logo.png" alt={siteConfig.brand} width={168} height={56} />
             <p className="tagline">{siteConfig.tagline}</p>
             <p>
               Practical online training in Google Ads, Meta Ads and AI-powered Website Development.

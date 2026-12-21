@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   description:
     "Master Google Ads, Meta Ads and AI-powered Website Development with practical, live online training.",
   icons: {
-    icon: "/images/logo.jpg",
+    icon: "/images/logo.png",
   },
 };
 
