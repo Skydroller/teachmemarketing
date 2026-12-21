@@ -29,9 +29,6 @@ export default function HomePage() {
                 Enroll now
               </Link>
             </div>
-            <p style={{ marginTop: "1.25rem", fontSize: "0.92rem" }}>
-              From {formatPrice(siteConfig.courses[0].price)} · Secure checkout with Razorpay
-            </p>
           </div>
           <div className="hero-visual">
             <Image
