@@ -26,6 +26,11 @@ export const siteConfig = {
       city: "Mumbai",
       address: "Level 7, One BKC, Bandra Kurla Complex, Mumbai, Maharashtra 400051",
     },
+    {
+      city: "Jaipur",
+      address:
+        "4th Floor, Signature Elite Building, Above Westside Showroom, C-Scheme, Jaipur, Rajasthan 302004",
+    },
   ],
   social: {
     instagram: "https://www.instagram.com/",
