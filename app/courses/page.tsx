@@ -4,9 +4,8 @@ import Reveal from "@/components/Reveal";
 import { formatPrice, siteConfig } from "@/lib/config";
 
 export const metadata: Metadata = {
-  title: "Courses & Pricing",
-  description:
-    "Explore Google Ads, Meta Ads and AI Website Development courses with live online training.",
+  title: "Course & Pricing",
+  description: siteConfig.course.description,
 };
 
 const formatItems = [
@@ -17,65 +16,76 @@ const formatItems = [
   { label: "Language", value: siteConfig.format.language },
   { label: "Training", value: "Practical Demonstrations" },
   { label: "Practice", value: "Assignments" },
-  { label: "Recording Access", value: siteConfig.format.recordingAccess },
+  { label: "Dashboard Access", value: siteConfig.format.recordingAccess },
   { label: "Certificate", value: siteConfig.format.certificate },
 ];
 
 export default function CoursesPage() {
+  const course = siteConfig.course;
+
   return (
     <>
       <section className="page-hero">
         <div className="container">
-          <span className="eyebrow">Courses</span>
-          <h1>Explore Our Courses</h1>
-          <p className="meta">
-            Choose the right learning program and develop practical skills for the digital world.
-            Every purchase includes 1-year video access in your student dashboard.
-          </p>
+          <span className="eyebrow">Course</span>
+          <h1>{course.name}</h1>
+          <p className="meta">{course.description}</p>
+          <div className="course-hero-price">
+            <span className="course-hero-mrp">{formatPrice(course.mrp)}</span>
+            <strong>{formatPrice(course.price)}</strong>
+            <span>
+              {course.duration} · {course.mode}
+            </span>
+          </div>
+          <Link className="btn btn-enroll btn-reflect" href="/checkout/" style={{ marginTop: "1.25rem" }}>
+            Enroll now
+          </Link>
         </div>
       </section>
 
       <section className="section">
         <div className="container">
-          {siteConfig.courses.map((course) => (
-            <Reveal as="article" className="course-detail" key={course.id} id={course.id}>
-              <div className="course-detail-top">
-                <div>
-                  <span
-                    className="badge"
-                    style={{
-                      background: "var(--lavender)",
-                      color: "var(--violet)",
-                      fontSize: "0.75rem",
-                      fontWeight: 700,
-                      padding: "0.35rem 0.7rem",
-                      borderRadius: 999,
-                    }}
-                  >
-                    {course.mode}
-                  </span>
-                  <h2 style={{ marginTop: "0.75rem" }}>{course.name}</h2>
+          <Reveal as="article" className="course-detail" id={course.id}>
+            <div className="course-detail-top">
+              <div>
+                <span
+                  className="badge"
+                  style={{
+                    background: "var(--lavender)",
+                    color: "var(--violet)",
+                    fontSize: "0.75rem",
+                    fontWeight: 700,
+                    padding: "0.35rem 0.7rem",
+                    borderRadius: 999,
+                  }}
+                >
+                  {course.mode}
+                </span>
+                <h2 style={{ marginTop: "0.75rem" }}>Course curriculum</h2>
+              </div>
+              <div style={{ textAlign: "right" }}>
+                <div
+                  className="price"
+                  style={{ fontSize: "1.6rem", fontWeight: 800, color: "var(--violet)" }}
+                >
+                  {formatPrice(course.price)}
                 </div>
-                <div style={{ textAlign: "right" }}>
-                  <div
-                    className="price"
-                    style={{ fontSize: "1.6rem", fontWeight: 800, color: "var(--violet)" }}
-                  >
-                    {formatPrice(course.price)}
-                  </div>
-                  <div style={{ color: "var(--text-muted)", fontSize: "0.9rem" }}>
-                    {course.duration} · {course.mode}
-                  </div>
+                <div style={{ color: "var(--text-muted)", fontSize: "0.9rem" }}>
+                  {course.duration} · {course.mode}
                 </div>
               </div>
-              <h3>Course curriculum</h3>
-              <ul>
-                {course.curriculum.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            </Reveal>
-          ))}
+            </div>
+            <ul>
+              {course.curriculum.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+            <div style={{ marginTop: "1.5rem" }}>
+              <Link className="btn btn-primary" href="/checkout/">
+                Proceed to checkout
+              </Link>
+            </div>
+          </Reveal>
         </div>
       </section>
 
@@ -104,10 +114,10 @@ export default function CoursesPage() {
           </Reveal>
           <div className="steps">
             {[
-              "Select your course.",
-              "Complete the payment through the secure payment gateway.",
-              "Receive your enrolment confirmation.",
-              "Get your class schedule and joining instructions.",
+              "Enter your name, email and phone on our checkout page.",
+              "Complete secure payment with Razorpay.",
+              "Get your student login automatically after payment.",
+              "Open your dashboard and start learning.",
             ].map((step) => (
               <Reveal className="step" key={step}>
                 <p>{step}</p>
@@ -116,7 +126,7 @@ export default function CoursesPage() {
           </div>
           <Reveal>
             <div style={{ textAlign: "center", marginTop: "2.5rem" }}>
-              <Link className="btn btn-primary" href="/contact-us/">
+              <Link className="btn btn-primary" href="/checkout/">
                 Enrol Now
               </Link>
             </div>

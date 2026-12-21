@@ -94,13 +94,13 @@ export default async function DashboardPage() {
               <span className="badge">No active courses yet</span>
               <h3>Enrol to unlock videos</h3>
               <p>
-                After Razorpay payment succeeds, your course unlocks here for 1 year. Browse courses
-                to get started.
+                After checkout payment succeeds, your course unlocks here for 1 year and login is
+                created automatically.
               </p>
               <div className="course-meta">
-                <span>From {formatPrice(siteConfig.courses[0].price)}</span>
-                <Link className="btn btn-primary btn-sm" href="/courses/">
-                  View courses
+                <span>{formatPrice(siteConfig.course.price)}</span>
+                <Link className="btn btn-primary btn-sm" href="/checkout/">
+                  Enrol now
                 </Link>
               </div>
             </article>

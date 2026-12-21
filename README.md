@@ -8,7 +8,9 @@ Next.js (App Router) website for **Teach Me Marketing**, deployed on **Cloudflar
 | --- | --- |
 | `/` | Home |
 | `/about-us/` | About Us |
-| `/courses/` | Courses & Pricing |
+| `/courses/` | Course & Pricing |
+| `/checkout/` | Custom checkout (name/email/phone → Razorpay) |
+| `/checkout/success/` | Post-payment success + auto login |
 | `/contact-us/` | Contact Us |
 | `/login/` | Student login |
 | `/signup/` | Student signup |
@@ -25,11 +27,20 @@ Next.js (App Router) website for **Teach Me Marketing**, deployed on **Cloudflar
 2. Open **SQL Editor**, paste and run `supabase/migrations/20251217000000_initial_schema.sql`.
 3. Copy **Project URL** + **anon key** + **service_role key** from **Project Settings → API**.
 4. Create `.env.local` from `.env.example` and fill those values.
-5. Seed the Razorpay test student (1-year access to all courses):
+5. Run `supabase/migrations/20251221010000_single_course_checkout.sql` for the single-course checkout fields.
+6. Seed the Razorpay test student (1-year access to the Ultimate course):
 
 ```bash
 npm run seed:razorpay-test
 ```
+
+### Checkout flow
+
+1. Student opens `/checkout/` (no login required).
+2. Enters name, email, phone and pays via Razorpay Checkout on your page.
+3. After payment succeeds, the app creates/updates their account, grants 1-year access, emails credentials, and signs them into `/dashboard/`.
+
+Set `NEXT_PUBLIC_RAZORPAY_KEY_ID` + `RAZORPAY_KEY_SECRET` (and Cloudflare secrets for production).
 
 ### Razorpay test login
 
@@ -38,7 +49,7 @@ npm run seed:razorpay-test
 | Email | `razorpay.test@teachmemarketing.live` |
 | Password | `RazorpayTest@2026` |
 
-Purchased courses unlock for **1 year** (`enrollments.access_ends_at`).
+Purchased course access lasts **1 year** (`enrollments.access_ends_at`).
 
 ## Edit prices & contact placeholders
 

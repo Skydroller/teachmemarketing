@@ -162,6 +162,8 @@ export default function SignupForm() {
       </button>
 
       <p style={{ margin: 0, fontSize: "0.92rem" }}>
+        Prefer checkout first? <Link href="/checkout/">Enrol now</Link>
+        {" · "}
         Already enrolled? <Link href="/login">Sign in</Link>
       </p>
     </form>

@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { formatPrice, siteConfig } from "@/lib/config";
 
-const HIDDEN_PREFIXES = ["/login", "/signup", "/dashboard"];
+const HIDDEN_PREFIXES = ["/login", "/signup", "/dashboard", "/checkout"];
 const TIMER_KEY = "tmm-enroll-deadline";
 const TIMER_MS = 6 * 60 * 60 * 1000;
 
@@ -128,7 +128,7 @@ export default function StickyEnrollBar() {
 
         <Link
           className="btn btn-enroll btn-reflect sticky-enroll-cta"
-          href="/courses/"
+          href="/checkout/"
           tabIndex={visible ? 0 : -1}
         >
           Enroll now

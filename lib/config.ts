@@ -51,70 +51,77 @@ export const siteConfig = {
     email: "razorpay.test@teachmemarketing.live",
     password: "RazorpayTest@2026",
   },
+  /** The single course currently on sale. */
+  course: {
+    id: "ultimate-digital-marketing",
+    name: "The Ultimate Digital Marketing Course 2027",
+    shortName: "Ultimate Marketing Course",
+    description:
+      "Master Google Ads, Meta Ads & Website Development through practical, expert-led training. Learn to run successful ad campaigns, generate leads, drive sales, and build professional websites with real-world skills.",
+    price: 999,
+    mrp: 5999,
+    duration: "30 Days",
+    mode: "Live Online",
+    modules: [
+      {
+        title: "Google Ads",
+        points: [
+          "Create and manage Google Search campaigns.",
+          "Understand keyword research and audience targeting.",
+          "Learn ad copywriting and campaign optimisation.",
+          "Track conversions and measure campaign performance.",
+        ],
+      },
+      {
+        title: "Meta Ads (Facebook & Instagram)",
+        points: [
+          "Set up Meta Business Manager and ad accounts.",
+          "Create Facebook and Instagram advertising campaigns.",
+          "Learn audience targeting and retargeting.",
+          "Understand lead generation, sales campaigns, and ad optimisation.",
+        ],
+      },
+      {
+        title: "Website Development",
+        points: [
+          "Learn how to create professional websites.",
+          "Explore WordPress and AI-powered website development.",
+          "Understand website design, landing pages, and essential plugins.",
+          "Learn the basics of domain, hosting, and website launch.",
+        ],
+      },
+    ],
+    curriculum: [
+      "Google Ads foundations & campaign setup",
+      "Keyword research and audience targeting",
+      "Meta Business Manager & ad accounts",
+      "Facebook & Instagram campaign creation",
+      "Lead generation and sales campaigns",
+      "Website building with WordPress & AI tools",
+      "Landing pages, domains and hosting",
+      "Real-world projects and freelancing basics",
+    ],
+  },
+  /** @deprecated Prefer siteConfig.course — kept for dashboard lookups of legacy enrollments */
   courses: [
     {
-      id: "google-ads",
-      name: "Google Ads Masterclass",
-      shortName: "Google Ads",
+      id: "ultimate-digital-marketing",
+      name: "The Ultimate Digital Marketing Course 2027",
+      shortName: "Ultimate Marketing Course",
       description:
-        "Learn to create, manage and optimise Google advertising campaigns, from keyword research to conversion tracking.",
-      price: 4999,
+        "Master Google Ads, Meta Ads & Website Development through practical, expert-led training.",
+      price: 999,
       duration: "30 Days",
       mode: "Live Online",
       curriculum: [
-        "Introduction to Google Ads",
-        "Google Ads account setup",
-        "Keyword research",
-        "Search campaigns",
-        "Performance Max campaigns",
-        "Display advertising",
-        "YouTube advertising",
-        "Remarketing",
-        "Conversion tracking",
-        "Campaign optimisation",
-      ],
-    },
-    {
-      id: "meta-ads",
-      name: "Meta Ads Masterclass",
-      shortName: "Meta Ads",
-      description:
-        "Learn Facebook and Instagram advertising, audience targeting, campaign creation and performance optimisation.",
-      price: 4999,
-      duration: "30 Days",
-      mode: "Live Online",
-      curriculum: [
-        "Introduction to Meta Ads",
-        "Meta Business Suite",
-        "Ads Manager setup",
-        "Campaign objectives",
-        "Audience targeting",
-        "Facebook advertising",
-        "Instagram advertising",
-        "Creative strategy",
-        "Retargeting",
-        "Campaign optimisation",
-      ],
-    },
-    {
-      id: "ai-websites",
-      name: "Website Development Using AI",
-      shortName: "AI Website Development",
-      description:
-        "Learn to create modern, responsive websites using AI-powered tools without needing extensive coding knowledge.",
-      price: 4999,
-      duration: "30 Days",
-      mode: "Live Online",
-      curriculum: [
-        "Website planning",
-        "Introduction to AI website development",
-        "AI-powered website-building tools",
-        "Website layout and design",
-        "Responsive website development",
-        "Landing page creation",
-        "Domain connection",
-        "Website publishing",
-        "Basic SEO setup",
+        "Google Ads foundations & campaign setup",
+        "Keyword research and audience targeting",
+        "Meta Business Manager & ad accounts",
+        "Facebook & Instagram campaign creation",
+        "Lead generation and sales campaigns",
+        "Website building with WordPress & AI tools",
+        "Landing pages, domains and hosting",
+        "Real-world projects and freelancing basics",
       ],
     },
   ],
@@ -125,7 +132,7 @@ export const siteConfig = {
     schedule: "Monday to Friday",
     language: "Hinglish",
     extras: ["Practical Demonstrations", "Assignments"],
-    recordingAccess: "30 Days",
+    recordingAccess: "1 Year",
     certificate: "On Successful Completion",
   },
 } as const;
@@ -137,5 +144,6 @@ export function formatPrice(amount: number) {
 }
 
 export function getCourse(id: string) {
+  if (id === siteConfig.course.id) return siteConfig.courses[0];
   return siteConfig.courses.find((course) => course.id === id);
 }

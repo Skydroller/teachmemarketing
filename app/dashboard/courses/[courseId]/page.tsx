@@ -57,8 +57,8 @@ export default async function CoursePlayerPage({ params, searchParams }: Props) 
             You do not have active access to <strong>{course.name}</strong>. Purchase the course to
             unlock videos for 1 year.
           </p>
-          <Link className="btn btn-primary" href="/courses/">
-            View courses
+          <Link className="btn btn-primary" href="/checkout/">
+            Enrol now
           </Link>
         </div>
       </section>

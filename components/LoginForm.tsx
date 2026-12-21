@@ -9,6 +9,7 @@ export default function LoginForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const next = searchParams.get("next") || "/dashboard";
+  const enrolledNotice = searchParams.get("enrolled") === "1";
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -47,6 +48,11 @@ export default function LoginForm() {
 
   return (
     <form className="form-grid" onSubmit={onSubmit}>
+      {enrolledNotice ? (
+        <div className="form-message success show" role="status">
+          Payment successful. Sign in with your existing student login to open the dashboard.
+        </div>
+      ) : null}
       <div>
         <label htmlFor="email">Email</label>
         <input
@@ -83,7 +89,7 @@ export default function LoginForm() {
       </button>
 
       <p style={{ margin: 0, fontSize: "0.92rem" }}>
-        New student? <Link href="/signup">Create an account</Link>
+        New student? <Link href="/checkout/">Enrol &amp; get login automatically</Link>
       </p>
     </form>
   );

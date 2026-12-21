@@ -83,7 +83,7 @@ export default function HomePage() {
               </li>
             </ul>
             <div className="hero-actions">
-              <Link className="btn btn-enroll btn-reflect" href="/courses/">
+              <Link className="btn btn-enroll btn-reflect" href="/checkout/">
                 Enroll now
                 <span className="btn-enroll-arrow" aria-hidden="true">
                   <svg viewBox="0 0 24 24" width="14" height="14" fill="none">
@@ -382,29 +382,33 @@ export default function HomePage() {
       <section className="section section-alt" id="courses">
         <div className="container">
           <Reveal className="section-head center">
-            <span className="eyebrow">Our Courses</span>
-            <h2>Learn Skills That Matter</h2>
+            <span className="eyebrow">Our Course</span>
+            <h2>One Complete Program</h2>
             <p>
-              Structured live programs with practical work — unlock the student dashboard after
-              purchase.
+              Google Ads, Meta Ads and Website Development in a single practical course — unlock
+              your student dashboard right after payment.
             </p>
           </Reveal>
-          <div className="course-grid">
-            {siteConfig.courses.map((course) => (
-              <Reveal as="article" className="course-card" key={course.id}>
-                <span className="badge">Live Online · 1 year access</span>
-                <h3>{course.name}</h3>
-                <p>{course.description}</p>
-                <div className="course-meta">
-                  <span>{course.duration}</span>
-                  <span className="price">{formatPrice(course.price)}</span>
-                </div>
-                <Link className="btn btn-primary" href={`/courses/#${course.id}`}>
-                  View Course
-                </Link>
-              </Reveal>
-            ))}
-          </div>
+          <Reveal as="article" className="course-card course-card-single">
+            <span className="badge">Live Online · 1 year access</span>
+            <h3>{siteConfig.course.name}</h3>
+            <p>{siteConfig.course.description}</p>
+            <div className="course-meta">
+              <span>{siteConfig.course.duration}</span>
+              <span>
+                <span className="course-mrp">{formatPrice(siteConfig.course.mrp)}</span>{" "}
+                <span className="price">{formatPrice(siteConfig.course.price)}</span>
+              </span>
+            </div>
+            <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap" }}>
+              <Link className="btn btn-primary" href="/checkout/">
+                Enroll now
+              </Link>
+              <Link className="btn btn-secondary" href="/courses/">
+                View details
+              </Link>
+            </div>
+          </Reveal>
         </div>
       </section>
 
@@ -449,10 +453,10 @@ export default function HomePage() {
             <Reveal className="cta-band">
               <div>
                 <h2>Ready to Upgrade Your Skills?</h2>
-                <p>Enrol now, or sign in if you already purchased a course.</p>
+                <p>Enrol now, or sign in if you already purchased the course.</p>
               </div>
               <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap" }}>
-                <Link className="btn btn-light" href="/courses/">
+                <Link className="btn btn-light" href="/checkout/">
                   Get Started
                 </Link>
                 <Link className="btn btn-secondary" href="/login/" style={{ borderColor: "rgba(255,255,255,0.35)", color: "white" }}>

@@ -1,5 +1,5 @@
 /**
- * Creates the Razorpay test student + grants 1-year access to all courses.
+ * Creates the Razorpay test student + grants 1-year access to the single course.
  *
  * Usage:
  *   node --env-file=.env.local scripts/seed-razorpay-test-user.mjs
@@ -11,7 +11,7 @@ const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
 
 const EMAIL = "razorpay.test@teachmemarketing.live";
 const PASSWORD = "RazorpayTest@2026";
-const COURSE_IDS = ["google-ads", "meta-ads", "ai-websites"];
+const COURSE_IDS = ["ultimate-digital-marketing"];
 
 if (!url || !serviceKey) {
   console.error("Missing NEXT_PUBLIC_SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY in env.");
@@ -65,7 +65,6 @@ for (const courseId of COURSE_IDS) {
     p_purchase_id: null,
   });
   if (error) {
-    // Fallback if RPC not available yet: direct upsert
     const ends = new Date();
     ends.setFullYear(ends.getFullYear() + 1);
     const { error: upsertError } = await admin.from("enrollments").upsert(

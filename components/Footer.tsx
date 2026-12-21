@@ -175,7 +175,7 @@ function SignupIcon() {
 
 const quickLinks: { href: string; label: string; icon: ReactNode }[] = [
   { href: "/", label: "Home", icon: <HomeIcon /> },
-  { href: "/courses/", label: "Courses", icon: <CoursesIcon /> },
+  { href: "/checkout/", label: "Enrol Now", icon: <CoursesIcon /> },
   { href: "/about-us/", label: "About", icon: <AboutIcon /> },
   { href: "/contact-us/", label: "Contact", icon: <ContactIcon /> },
 ];
