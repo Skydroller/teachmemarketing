@@ -97,11 +97,10 @@ export default function StickyEnrollBar() {
       <div className="container sticky-enroll-inner">
         <div className="sticky-enroll-copy">
           <span className="sticky-enroll-badge">Limited seats</span>
-          <strong>{siteConfig.tagline}</strong>
           <div className="sticky-enroll-price">
             <span className="sticky-enroll-mrp">{formatPrice(siteConfig.offer.mrp)}</span>
             <span className="sticky-enroll-deal">{formatPrice(siteConfig.offer.price)}</span>
-            <span className="sticky-enroll-save">Offer ends soon</span>
+            <span className="sticky-enroll-save">Ends soon</span>
           </div>
         </div>
 

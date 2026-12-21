@@ -9,10 +9,6 @@ export const siteConfig = {
     "Teach Me Marketing is your destination to master Google Ads, Meta Ads, and Website Development. Learn practical, industry-relevant skills through expert-led training, live sessions, and real-world projects. Build your skills, grow your career, and turn your knowledge into opportunities.",
   footerMotto: "Learn. Practice. Grow.",
   announceMarquee: "Limited time grabber deal",
-  googleRating: {
-    score: "4.5/5",
-    reviews: "769 reviews",
-  },
   email: "hello@teachmemarketing.live",
   website: "www.teachmemarketing.live",
   phone: "[ADD BUSINESS PHONE]",
