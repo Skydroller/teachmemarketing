@@ -46,7 +46,7 @@ export default function CheckoutPage() {
         <div className="checkout-panel">
           <div className="checkout-panel-head">
             <h2>Complete your enrolment</h2>
-            <p>Enter your details and pay. Login access is created automatically after payment.</p>
+            <p>Confirm your details and pay securely. Your course unlocks right after payment.</p>
           </div>
           <CheckoutForm />
         </div>

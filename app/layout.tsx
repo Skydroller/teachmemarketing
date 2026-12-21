@@ -1,8 +1,5 @@
 import type { Metadata } from "next";
 import { Bricolage_Grotesque, Outfit, Plus_Jakarta_Sans } from "next/font/google";
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
-import StickyEnrollBar from "@/components/StickyEnrollBar";
 import { siteConfig } from "@/lib/config";
 import "./globals.css";
 
@@ -49,12 +46,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${outfit.variable} ${bricolage.variable} ${plusJakarta.variable}`}>
-      <body>
-        <Header />
-        <main>{children}</main>
-        <Footer />
-        <StickyEnrollBar />
-      </body>
+      <body>{children}</body>
     </html>
   );
 }

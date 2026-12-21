@@ -89,7 +89,7 @@ export default function LoginForm() {
       </button>
 
       <p style={{ margin: 0, fontSize: "0.92rem" }}>
-        New student? <Link href="/checkout/">Enrol &amp; get login automatically</Link>
+        New student? <Link href="/signup/">Sign up</Link>
       </p>
     </form>
   );

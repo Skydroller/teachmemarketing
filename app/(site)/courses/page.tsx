@@ -37,7 +37,7 @@ export default function CoursesPage() {
               {course.duration} · {course.mode}
             </span>
           </div>
-          <Link className="btn btn-enroll btn-reflect" href="/checkout/" style={{ marginTop: "1.25rem" }}>
+          <Link className="btn btn-enroll btn-reflect" href="/signup/" style={{ marginTop: "1.25rem" }}>
             Enroll now
           </Link>
         </div>
@@ -81,8 +81,8 @@ export default function CoursesPage() {
               ))}
             </ul>
             <div style={{ marginTop: "1.5rem" }}>
-              <Link className="btn btn-primary" href="/checkout/">
-                Proceed to checkout
+              <Link className="btn btn-primary" href="/signup/">
+                Enrol now
               </Link>
             </div>
           </Reveal>
@@ -114,9 +114,9 @@ export default function CoursesPage() {
           </Reveal>
           <div className="steps">
             {[
-              "Enter your name, email and phone on our checkout page.",
-              "Complete secure payment with Razorpay.",
-              "Get your student login automatically after payment.",
+              "Create your student account on the sign-up page.",
+              "Continue to checkout and complete secure Razorpay payment.",
+              "Course access unlocks automatically after payment.",
               "Open your dashboard and start learning.",
             ].map((step) => (
               <Reveal className="step" key={step}>
@@ -126,7 +126,7 @@ export default function CoursesPage() {
           </div>
           <Reveal>
             <div style={{ textAlign: "center", marginTop: "2.5rem" }}>
-              <Link className="btn btn-primary" href="/checkout/">
+              <Link className="btn btn-primary" href="/signup/">
                 Enrol Now
               </Link>
             </div>

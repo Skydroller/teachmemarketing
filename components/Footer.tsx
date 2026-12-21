@@ -165,7 +165,7 @@ function LoginIcon() {
 
 const quickLinks: { href: string; label: string; icon: ReactNode }[] = [
   { href: "/", label: "Home", icon: <HomeIcon /> },
-  { href: "/checkout/", label: "Enrol Now", icon: <CoursesIcon /> },
+  { href: "/signup/", label: "Enrol Now", icon: <CoursesIcon /> },
   { href: "/about-us/", label: "About", icon: <AboutIcon /> },
   { href: "/contact-us/", label: "Contact", icon: <ContactIcon /> },
 ];
@@ -274,6 +274,9 @@ export default function Footer() {
             <Link className="footer-bottom-link" href="/login/">
               <LoginIcon />
               Login
+            </Link>
+            <Link className="footer-bottom-link" href="/signup/">
+              Sign up
             </Link>
           </div>
         </div>

@@ -9,8 +9,9 @@ Next.js (App Router) website for **Teach Me Marketing**, deployed on **Cloudflar
 | `/` | Home |
 | `/about-us/` | About Us |
 | `/courses/` | Course & Pricing |
-| `/checkout/` | Custom checkout (name/email/phone → Razorpay) |
-| `/checkout/success/` | Post-payment success + auto login |
+| `/signup/` | Create account → then checkout |
+| `/checkout/` | Custom checkout (Razorpay) |
+| `/checkout/success/` | Post-payment success |
 | `/contact-us/` | Contact Us |
 | `/login/` | Student login |
 | `/dashboard/` | Student dashboard (auth required) |
@@ -33,13 +34,19 @@ Next.js (App Router) website for **Teach Me Marketing**, deployed on **Cloudflar
 npm run seed:razorpay-test
 ```
 
-### Checkout flow
+### Enrolment flow
 
-1. Student opens `/checkout/` (no login required).
-2. Enters name, email, phone and pays via Razorpay Checkout on your page.
-3. After payment succeeds, the app creates/updates their account, grants 1-year access, emails credentials, and signs them into `/dashboard/`.
+1. Student opens `/signup/` and creates an account (name, email, phone, password).
+2. They are signed in and sent to `/checkout/` (details prefilled).
+3. They pay via Razorpay Checkout on your page.
+4. After payment succeeds, 1-year course access is granted and they land on `/dashboard/`.
 
 Set `NEXT_PUBLIC_RAZORPAY_KEY_ID` + `RAZORPAY_KEY_SECRET` (and Cloudflare secrets for production).
+
+### Email (Resend)
+
+- **App emails** (contact form, signup welcome, payment confirmation): uses `RESEND_API_KEY` + `RESEND_FROM_EMAIL` in env / Cloudflare secrets. This is wired in code.
+- **Supabase Auth emails** (password reset / built-in auth mail): configure SMTP in Supabase dashboard → Authentication → SMTP with Resend (`smtp.resend.com`). That is dashboard setup, not automatic from this repo alone.
 
 ### Razorpay test login
 

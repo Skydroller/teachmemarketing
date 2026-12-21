@@ -47,6 +47,43 @@ export default function CheckoutForm() {
     void loadRazorpayScript();
   }, []);
 
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      try {
+        const supabase = createClient();
+        const {
+          data: { user },
+        } = await supabase.auth.getUser();
+        if (!user || cancelled) return;
+
+        const { data: profile } = await supabase
+          .from("profiles")
+          .select("full_name, mobile")
+          .eq("id", user.id)
+          .maybeSingle();
+
+        if (cancelled) return;
+        setForm((prev) => ({
+          fullName:
+            profile?.full_name ||
+            (user.user_metadata?.full_name as string | undefined) ||
+            prev.fullName,
+          email: user.email || prev.email,
+          mobile:
+            profile?.mobile ||
+            (user.user_metadata?.mobile as string | undefined) ||
+            prev.mobile,
+        }));
+      } catch {
+        // Prefill is optional
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
   function update<K extends keyof FormState>(key: K, value: FormState[K]) {
     setForm((prev) => ({ ...prev, [key]: value }));
   }
@@ -242,7 +279,7 @@ export default function CheckoutForm() {
       </button>
 
       <p className="checkout-secure">
-        Secure payment via Razorpay. Your student login is created automatically after payment.
+        Secure payment via Razorpay. Course access unlocks in your dashboard after payment.
       </p>
     </form>
   );

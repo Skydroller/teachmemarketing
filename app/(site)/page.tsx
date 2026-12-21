@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
+import FaqAccordion from "@/components/FaqAccordion";
 import TestimonialsSlider from "@/components/TestimonialsSlider";
 import { formatPrice, siteConfig } from "@/lib/config";
 
@@ -84,7 +85,7 @@ export default function HomePage() {
               </li>
             </ul>
             <div className="hero-actions">
-              <Link className="btn btn-enroll btn-reflect" href="/checkout/">
+              <Link className="btn btn-enroll btn-reflect" href="/signup/">
                 Enroll now
                 <span className="btn-enroll-arrow" aria-hidden="true">
                   <svg viewBox="0 0 24 24" width="14" height="14" fill="none">
@@ -455,112 +456,36 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="section" style={{ paddingTop: "2.5rem", paddingBottom: "2.5rem" }}>
-        <div className="container">
-          <div className="format-grid">
-            {[
-              { label: "Mode", value: "Live online classes" },
-              { label: "Language", value: "Hinglish" },
-              { label: "Access", value: "1 year after purchase" },
-              { label: "Support", value: "Enrolment help via email" },
-              { label: "Certificate", value: "On completion" },
-              { label: "Payments", value: "Razorpay checkout" },
-            ].map((item) => (
-              <div className="format-item" key={item.label}>
-                <strong>{item.label}</strong>
-                <span>{item.value}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="section section-alt" id="courses">
+      <section className="section faq-section" id="faq">
         <div className="container">
           <Reveal className="section-head center">
-            <span className="eyebrow">Our Course</span>
-            <h2>One Complete Program</h2>
-            <p>
-              Google Ads, Meta Ads and Website Development in a single practical course — unlock
-              your student dashboard right after payment.
-            </p>
+            <h2>Frequently Asked Questions</h2>
+            <p>Quick answers about the course, format, and who it&apos;s for.</p>
           </Reveal>
-          <Reveal as="article" className="course-card course-card-single">
-            <span className="badge">Live Online · 1 year access</span>
-            <h3>{siteConfig.course.name}</h3>
-            <p>{siteConfig.course.description}</p>
-            <div className="course-meta">
-              <span>{siteConfig.course.duration}</span>
-              <span>
-                <span className="course-mrp">{formatPrice(siteConfig.course.mrp)}</span>{" "}
-                <span className="price">{formatPrice(siteConfig.course.price)}</span>
-              </span>
-            </div>
-            <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap" }}>
-              <Link className="btn btn-primary" href="/checkout/">
-                Enroll now
-              </Link>
-              <Link className="btn btn-secondary" href="/courses/">
-                View details
-              </Link>
-            </div>
+          <Reveal>
+            <FaqAccordion />
           </Reveal>
         </div>
       </section>
 
       <section className="section">
         <div className="container">
-          <Reveal className="section-head center">
-            <span className="eyebrow">Why Choose Us</span>
-            <h2>Learn by Doing, Not Just Watching</h2>
+          <Reveal className="cta-band cta-offer">
+            <div className="cta-offer-copy">
+              <h2>Upgrade Your Skills. Unlock New Opportunities.</h2>
+              <p>Invest in yourself and build skills for the digital future</p>
+              <div className="cta-offer-price">
+                <span className="cta-offer-mrp">{formatPrice(siteConfig.offer.mrp)}</span>
+                <strong className="cta-offer-deal">{formatPrice(siteConfig.offer.price)} / Year</strong>
+              </div>
+              <p className="cta-offer-note">
+                Learn Google Ads, Meta Ads &amp; Website Development with practical training
+              </p>
+            </div>
+            <Link className="btn btn-light cta-offer-btn" href="/signup/">
+              Enrol Now
+            </Link>
           </Reveal>
-          <div className="feature-grid">
-            {[
-              {
-                n: "01",
-                title: "Live Online Classes",
-                text: "Learn directly through interactive online sessions.",
-              },
-              {
-                n: "02",
-                title: "Practical Training",
-                text: "Work on practical examples and projects.",
-              },
-              {
-                n: "03",
-                title: "1-Year Video Access",
-                text: "Revisit recordings from your student dashboard for 12 months.",
-              },
-              {
-                n: "04",
-                title: "Industry-Relevant Skills",
-                text: "Learn tools and techniques used in digital marketing.",
-              },
-            ].map((item) => (
-              <Reveal className="feature" key={item.n}>
-                <div className="feature-icon">{item.n}</div>
-                <h3>{item.title}</h3>
-                <p>{item.text}</p>
-              </Reveal>
-            ))}
-          </div>
-
-          <div style={{ marginTop: "3rem" }}>
-            <Reveal className="cta-band">
-              <div>
-                <h2>Ready to Upgrade Your Skills?</h2>
-                <p>Enrol now, or sign in if you already purchased the course.</p>
-              </div>
-              <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap" }}>
-                <Link className="btn btn-light" href="/checkout/">
-                  Get Started
-                </Link>
-                <Link className="btn btn-secondary" href="/login/" style={{ borderColor: "rgba(255,255,255,0.35)", color: "white" }}>
-                  Student Login
-                </Link>
-              </div>
-            </Reveal>
-          </div>
         </div>
       </section>
     </>

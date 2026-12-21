@@ -31,7 +31,8 @@ export async function updateSession(request: NextRequest) {
   } = await supabase.auth.getUser();
 
   const path = request.nextUrl.pathname;
-  const isAuthPage = path.startsWith("/login");
+  const isLogin = path.startsWith("/login");
+  const isSignup = path.startsWith("/signup");
   const isDashboard = path.startsWith("/dashboard");
 
   if (isDashboard && !user) {
@@ -41,9 +42,18 @@ export async function updateSession(request: NextRequest) {
     return NextResponse.redirect(redirectUrl);
   }
 
-  if (isAuthPage && user) {
+  // Logged-in users skip auth screens: signup → checkout, login → dashboard/next
+  if (isSignup && user) {
     const redirectUrl = request.nextUrl.clone();
-    redirectUrl.pathname = "/dashboard";
+    redirectUrl.pathname = "/checkout";
+    return NextResponse.redirect(redirectUrl);
+  }
+
+  if (isLogin && user) {
+    const next = request.nextUrl.searchParams.get("next") || "/dashboard";
+    const redirectUrl = request.nextUrl.clone();
+    redirectUrl.pathname = next.startsWith("/") ? next : "/dashboard";
+    redirectUrl.search = "";
     return NextResponse.redirect(redirectUrl);
   }
 
