@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
+import TestimonialsSlider from "@/components/TestimonialsSlider";
 import { formatPrice, siteConfig } from "@/lib/config";
 
 export default function HomePage() {
@@ -439,6 +440,18 @@ export default function HomePage() {
               </Reveal>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section className="section testimonials-section" id="testimonials">
+        <div className="container">
+          <Reveal className="section-head center">
+            <h2>Student Testimonials</h2>
+            <p>Real feedback from learners who completed practical digital marketing training.</p>
+          </Reveal>
+          <Reveal>
+            <TestimonialsSlider />
+          </Reveal>
         </div>
       </section>
 
