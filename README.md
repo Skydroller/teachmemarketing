@@ -89,20 +89,29 @@ Official two-step alternative (also click **Save**):
 
 If logs still show `Executing user deploy command: npx wrangler deploy`, the new settings were not saved.
 
-### Contact form delivery (optional)
+### Email (Resend) + contact form
 
-The contact form posts to `/api/contact`. Without a webhook, it returns an error and asks users to email `hello@teachmemarketing.live` (no fake success).
-
-```bash
-npx wrangler secret put CONTACT_WEBHOOK_URL
-```
-
-For local Next.js testing:
+Contact form sends via Resend when `RESEND_API_KEY` is set.
 
 ```bash
-# .env.local
-CONTACT_WEBHOOK_URL=https://your-webhook.example
+npx wrangler secret put RESEND_API_KEY
+npx wrangler secret put RESEND_FROM_EMAIL
 ```
+
+#### Supabase Auth emails (signup / reset) via Resend SMTP
+
+In Supabase → **Project Settings → Authentication → SMTP Settings**:
+
+| Setting | Value |
+| --- | --- |
+| Host | `smtp.resend.com` |
+| Port | `465` |
+| Username | `resend` |
+| Password | your `RESEND_API_KEY` |
+| Sender email | `hello@teachmemarketing.live` (after domain verify) |
+| Sender name | `Teach Me Marketing` |
+
+Verify `teachmemarketing.live` at [resend.com/domains](https://resend.com/domains) first. Until then, Resend only allows test sends to your account email.
 
 ## Brand colours
 

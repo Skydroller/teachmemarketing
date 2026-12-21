@@ -1,9 +1,21 @@
 import { NextResponse } from "next/server";
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { siteConfig } from "@/lib/config";
+import { getResendFromAddress, sendResendEmail } from "@/lib/resend";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const MOBILE_RE = /^[6-9]\d{9}$/;
+
+async function getEnvVar(name: string) {
+  try {
+    const { env } = await getCloudflareContext({ async: true });
+    const value = (env as Record<string, string | undefined>)[name];
+    if (value) return value;
+  } catch {
+    // Local Next.js / non-Cloudflare runtime
+  }
+  return process.env[name];
+}
 
 export async function POST(request: Request) {
   let body: Record<string, unknown>;
@@ -40,15 +52,10 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Message is too short." }, { status: 400 });
   }
 
-  let webhook: string | undefined;
-  try {
-    const { env } = await getCloudflareContext({ async: true });
-    webhook = (env as { CONTACT_WEBHOOK_URL?: string }).CONTACT_WEBHOOK_URL;
-  } catch {
-    webhook = process.env.CONTACT_WEBHOOK_URL;
-  }
+  const resendKey = await getEnvVar("RESEND_API_KEY");
+  const webhook = await getEnvVar("CONTACT_WEBHOOK_URL");
 
-  if (!webhook) {
+  if (!resendKey && !webhook) {
     return NextResponse.json(
       {
         error: `Enquiry delivery is not configured yet. Please email ${siteConfig.email} directly.`,
@@ -57,30 +64,46 @@ export async function POST(request: Request) {
     );
   }
 
-  const payload = {
-    source: "teachmemarketing.live",
-    submittedAt: new Date().toISOString(),
-    fullName,
-    email,
-    mobile,
-    course,
-    message,
-  };
-
   try {
-    const upstream = await fetch(webhook, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload),
-    });
+    if (resendKey) {
+      // Ensure sendResendEmail can read the key in Workers runtime
+      process.env.RESEND_API_KEY = resendKey;
+      const fromEnv = await getEnvVar("RESEND_FROM_EMAIL");
+      if (fromEnv) process.env.RESEND_FROM_EMAIL = fromEnv;
 
-    if (!upstream.ok) {
-      return NextResponse.json(
-        {
-          error: `Enquiry could not be delivered. Please email ${siteConfig.email} directly.`,
-        },
-        { status: 502 }
-      );
+      await sendResendEmail({
+        to: siteConfig.email,
+        replyTo: email,
+        from: getResendFromAddress(),
+        subject: `New enquiry: ${course} — ${fullName}`,
+        html: `
+          <h2>New course enquiry</h2>
+          <p><strong>Name:</strong> ${fullName}</p>
+          <p><strong>Email:</strong> ${email}</p>
+          <p><strong>Mobile:</strong> ${mobile}</p>
+          <p><strong>Course:</strong> ${course}</p>
+          <p><strong>Message:</strong></p>
+          <p>${message.replace(/\n/g, "<br />")}</p>
+        `,
+      });
+    } else if (webhook) {
+      const upstream = await fetch(webhook, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          source: "teachmemarketing.live",
+          submittedAt: new Date().toISOString(),
+          fullName,
+          email,
+          mobile,
+          course,
+          message,
+        }),
+      });
+
+      if (!upstream.ok) {
+        throw new Error("Webhook delivery failed");
+      }
     }
   } catch {
     return NextResponse.json(
