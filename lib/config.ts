@@ -6,6 +6,10 @@ export const siteConfig = {
   brand: "Teach Me Marketing",
   tagline: "The Ultimate Digital Marketing Course 2027",
   announceMarquee: "Limited time grabber deal",
+  googleRating: {
+    score: "4.5/5",
+    reviews: "769 reviews",
+  },
   email: "hello@teachmemarketing.live",
   website: "www.teachmemarketing.live",
   phone: "[ADD BUSINESS PHONE]",
