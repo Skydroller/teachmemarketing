@@ -126,8 +126,8 @@ p {
 .announce-item {
   display: inline-flex;
   align-items: center;
-  gap: 0.55rem;
-  padding: 0 1.5rem;
+  gap: 0.45rem;
+  padding: 0 1.15rem;
   font-family: var(--font-heading);
   font-size: 0.78rem;
   font-weight: 700;
@@ -136,12 +136,22 @@ p {
   white-space: nowrap;
 }
 
-.announce-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.75);
-  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.12);
+.announce-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.announce-sep {
+  margin-left: 0.35rem;
+  opacity: 0.55;
+  font-weight: 800;
 }
 
 @keyframes marquee {
@@ -635,19 +645,25 @@ p {
 
 .hero-actions {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
-  gap: 0.95rem 1.15rem;
+  gap: 0.85rem 1rem;
+}
+
+.hero-actions .btn-enroll {
+  flex: 0 1 auto;
 }
 
 .hero-per-day {
   margin: 0;
+  flex: 0 0 auto;
   font-family: var(--font-display), var(--font-heading);
   font-size: 1.05rem;
   font-weight: 700;
   color: var(--navy);
   letter-spacing: -0.02em;
   line-height: 1.2;
+  white-space: nowrap;
 }
 
 .btn-reflect {
@@ -697,14 +713,16 @@ p {
 
 .hero-visual {
   position: relative;
+  z-index: 1;
   width: min(100%, 420px);
   max-width: 420px;
   margin-left: auto;
   aspect-ratio: 1 / 1;
   background: transparent;
-  overflow: visible;
+  overflow: hidden;
   animation: float-in 0.9s ease both;
   justify-self: end;
+  isolation: isolate;
 }
 
 .hero-image {
@@ -945,6 +963,84 @@ p {
 .mission-panel p {
   opacity: 0.9;
   font-size: 1.05rem;
+}
+
+.audience-section {
+  background:
+    radial-gradient(ellipse 50% 55% at 90% 40%, rgba(117, 71, 245, 0.1), transparent 58%),
+    linear-gradient(180deg, #ffffff 0%, #f7f6fc 100%);
+}
+
+.audience-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(260px, 0.85fr);
+  gap: 1.75rem 2.25rem;
+  align-items: center;
+}
+
+.audience-books {
+  margin: 0;
+  position: sticky;
+  top: calc(var(--site-top-h) + 1.25rem);
+}
+
+.audience-books-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  image-rendering: auto;
+  filter: drop-shadow(0 18px 36px rgba(16, 19, 63, 0.14));
+}
+
+.audience-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.audience-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  padding: 0;
+  border: none;
+}
+
+.audience-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  margin-top: 0.1rem;
+  color: var(--violet);
+  background: rgba(73, 20, 216, 0.08);
+}
+
+.audience-copy {
+  min-width: 0;
+}
+
+.audience-copy strong {
+  display: block;
+  margin: 0 0 0.2rem;
+  font-family: var(--font-heading);
+  font-size: 0.98rem;
+  font-weight: 750;
+  color: var(--navy);
+  line-height: 1.3;
+}
+
+.audience-copy p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  line-height: 1.5;
+  max-width: 34rem;
 }
 
 .format-grid {
@@ -1290,16 +1386,15 @@ textarea.invalid {
   left: 0;
   right: 0;
   bottom: 0;
-  z-index: 90;
+  z-index: 300;
   transform: translateY(110%);
   opacity: 0;
   pointer-events: none;
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
-  background: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(18px) saturate(1.2);
-  -webkit-backdrop-filter: blur(18px) saturate(1.2);
+  background: #ffffff;
   border-top: 1px solid rgba(16, 19, 63, 0.08);
-  box-shadow: 0 -8px 28px rgba(16, 19, 63, 0.08);
+  box-shadow: 0 -8px 28px rgba(16, 19, 63, 0.1);
+  isolation: isolate;
 }
 
 .sticky-enroll.is-visible {
@@ -1313,7 +1408,7 @@ textarea.invalid {
   align-items: center;
   justify-content: space-between;
   gap: 1.15rem;
-  padding: 0.55rem 0;
+  padding: 0.55rem 0.75rem 0.55rem 0;
   min-height: 58px;
 }
 
@@ -1359,6 +1454,7 @@ textarea.invalid {
   align-items: baseline;
   flex-wrap: nowrap;
   gap: 0.45rem 0.55rem;
+  flex-shrink: 0;
 }
 
 .sticky-enroll-mrp {
@@ -1367,6 +1463,7 @@ textarea.invalid {
   color: rgba(16, 19, 63, 0.4);
   text-decoration: line-through;
   text-decoration-thickness: 1.5px;
+  flex-shrink: 0;
 }
 
 .sticky-enroll-deal {
@@ -1376,6 +1473,7 @@ textarea.invalid {
   letter-spacing: -0.03em;
   color: #c41224;
   line-height: 1;
+  flex-shrink: 0;
 }
 
 .sticky-enroll-save {
@@ -1459,36 +1557,77 @@ textarea.invalid {
 
 @media (max-width: 900px) {
   .sticky-enroll-badge,
-  .sticky-enroll-save,
-  .sticky-enroll-title {
+  .sticky-enroll-save {
     display: none;
   }
-}
 
-@media (max-width: 720px) {
   .sticky-enroll-inner {
-    padding: 0.5rem 0;
-    gap: 0.6rem;
-    flex-wrap: nowrap;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      "copy copy"
+      "timer cta";
+    align-items: center;
+    gap: 0.45rem 0.75rem;
+    padding: 0.65rem 0.85rem;
   }
 
   .sticky-enroll-copy {
-    flex: 1;
+    grid-area: copy;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
     min-width: 0;
+  }
+
+  .sticky-enroll-title {
+    display: block;
+    max-width: 100%;
+    font-size: 0.82rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .sticky-enroll-price {
+    gap: 0.4rem;
+    align-items: center;
+  }
+
+  .sticky-enroll-mrp {
+    font-size: 0.78rem;
   }
 
   .sticky-enroll-deal {
     font-size: 1.05rem;
   }
 
-  .sticky-enroll-cta {
-    min-width: 0;
-    padding: 0.72rem 1.15rem;
-    font-size: 0.78rem;
+  .sticky-enroll-timer {
+    grid-area: timer;
+    display: flex;
+    justify-self: start;
   }
 
-  .sticky-enroll-timer {
-    display: none;
+  .sticky-enroll-timer .timer-unit strong {
+    font-size: 0.95rem;
+  }
+
+  .sticky-enroll-timer .timer-unit span {
+    font-size: 0.48rem;
+  }
+
+  .sticky-enroll-timer .timer-sep {
+    font-size: 0.95rem;
+    padding-bottom: 0.55rem;
+  }
+
+  .sticky-enroll-cta {
+    grid-area: cta;
+    min-width: 0;
+    margin-right: 8px;
+    justify-self: end;
+    padding: 0.7rem 2.2rem 0.7rem 0.95rem;
+    font-size: 0.76rem;
   }
 
   .btn-enroll {
@@ -1759,6 +1898,18 @@ textarea.invalid {
     grid-template-columns: 1fr 1fr;
   }
 
+  .audience-layout {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+
+  .audience-books {
+    position: static;
+    order: -1;
+    max-width: 420px;
+    margin-inline: auto;
+  }
+
   .footer-top {
     grid-template-columns: 1fr;
     gap: 1.75rem;
@@ -1817,7 +1968,6 @@ textarea.invalid {
 
 @media (max-width: 720px) {
   .hero-grid,
-  .hero-points,
   .course-grid,
   .feature-grid,
   .skill-grid,
@@ -1826,6 +1976,47 @@ textarea.invalid {
   .steps,
   .form-row {
     grid-template-columns: 1fr;
+  }
+
+  .audience-books {
+    max-width: 320px;
+  }
+
+  .hero-points {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem 0.7rem;
+    max-width: none;
+  }
+
+  .hero-points li {
+    font-size: 0.88rem;
+    gap: 0.45rem;
+    align-items: flex-start;
+  }
+
+  .hero-point-icon {
+    width: 28px;
+    height: 28px;
+    margin-top: 0.05rem;
+  }
+
+  .hero-point-icon svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .hero-actions {
+    gap: 0.7rem;
+  }
+
+  .hero-actions .btn-enroll {
+    min-width: 0;
+    padding: 0.88rem 2.55rem 0.88rem 1.2rem;
+    font-size: 0.86rem;
+  }
+
+  .hero-per-day {
+    font-size: 0.9rem;
   }
 
   .footer-links {

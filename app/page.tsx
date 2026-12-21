@@ -114,6 +114,76 @@ export default function HomePage() {
         </div>
       </section>
 
+      <section className="section audience-section" id="who-is-this-for">
+        <div className="container">
+          <Reveal className="section-head center">
+            <h2>Who Is This Course For?</h2>
+            <p>Built for learners who want practical digital skills and real career outcomes.</p>
+          </Reveal>
+
+          <div className="audience-layout">
+            <ul className="audience-list">
+              {[
+                {
+                  title: "College & Final-Year Students",
+                  text: "Build industry-ready skills, earn certificates, and prepare for internships and future career opportunities.",
+                },
+                {
+                  title: "Career Switchers",
+                  text: "Transition into the digital marketing industry with practical skills and hands-on training.",
+                },
+                {
+                  title: "Women Looking for Work-from-Home Opportunities",
+                  text: "Learn digital skills to explore freelancing, remote work, and flexible career opportunities.",
+                },
+                {
+                  title: "Graduates & Job Seekers",
+                  text: "Gain in-demand digital marketing skills to improve your career prospects and stand out in the job market.",
+                },
+                {
+                  title: "Aspiring Freelancers",
+                  text: "Learn to manage digital marketing projects, work with clients, and build your own freelance career.",
+                },
+                {
+                  title: "Entrepreneurs & Business Owners",
+                  text: "Learn how to promote your business, reach the right audience, generate leads, and grow online.",
+                },
+              ].map((item) => (
+                <li className="audience-item" key={item.title}>
+                  <span className="audience-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none">
+                      <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="1.8" />
+                      <path
+                        d="m8.2 12.2 2.5 2.5 5.1-5.3"
+                        stroke="currentColor"
+                        strokeWidth="1.9"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  </span>
+                  <div className="audience-copy">
+                    <strong>{item.title}</strong>
+                    <p>{item.text}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+
+            <Reveal className="audience-books">
+              <Image
+                src="/images/course-books.png"
+                alt="Meta Ads, Google Ads and Website Development course books"
+                width={1024}
+                height={682}
+                className="audience-books-image"
+                quality={100}
+              />
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
       <section className="section" style={{ paddingTop: "2.5rem", paddingBottom: "2.5rem" }}>
         <div className="container">
           <div className="format-grid">
